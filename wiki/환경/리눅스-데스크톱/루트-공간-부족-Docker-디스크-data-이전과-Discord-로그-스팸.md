@@ -1,6 +1,6 @@
 ---
 tags: [리눅스, 디스크, docker, snap, discord, journald, 로그]
-updated: 2026-11-24
+updated: 2026-11-30
 ---
 
 # 루트 공간 부족: Docker 디스크 /data 이전과 Discord 로그 스팸 차단 (2026-10-23)
@@ -53,6 +53,13 @@ updated: 2026-11-24
 - **파일 앱 사이드바 표시 이름:** "161 GB 볼륨"·"data2"로 뜨던 이름은 fstab 옵션에 **표시용 이름**(x-gvfs-name 계열, Claude 보충)을 넣어 `apps`·`work`로 바꿨다. Windows C드라이브(510GB, NTFS)는 **udev 규칙 `/etc/udev/rules.d/99-windows-name.rules`**로 우분투에서 보이는 이름만 `Windows`로 바꿨고(윈도우 쪽은 무수정), 파일을 지우면 원복된다. 사이드바에 옛 이름이 남으면 파일 앱을 닫았다 다시 연다.
 - **결정:** `/`를 200GB로 키우는 것은 하지 않고 현 상태 유지. 나중에 `/`가 다시 차면 크롬 프로필·캐시 같은 큰 것만 `/work`로 빼면 약 15G 확보 가능.
 
+## 4차: 캐시를 /apps로 분산 (2026-11-30)
+
+- 루트 여유 **9.2G → 14G**. `~/.cache/huggingface`(2.7G)·`~/.cache/uv`(0.9G)·`~/.cache/hyperframes`(0.85G)를 `/apps/dev-home/.cache/`로 옮기고, 크기 일치 확인 후 원본 삭제, 원래 자리에 심볼릭 링크.
+- **실행 중인 앱의 폴더는 옮기지 않음**(옮기는 중 데이터가 깨질 수 있음): `~/orca/workspaces`(4.7G), `~/.config/google-chrome`(6.5G), `~/.cache/google-chrome`(1.6G), `~/.cache/codex-runtimes`(1.5G), `~/.config/Codex`(0.4G), `~/.claude/projects`(7.7G, 세션이 기록 중).
+- 크롬·Orca를 닫고 세션 밖에서 옮기면 약 12G 추가 확보 가능(추정, 미실행).
+- sudo가 필요한 후보: `/var` 15G — `journalctl --vacuum-size=200M`, `apt clean`(제안만, 실행 안 함).
+
 ## 일반화
 
 - 공간 부족 시 `df`로 파티션 구조부터 본다 — 물리 디스크 수가 아니라 **마운트된 파티션별 여유**가 기준이다.
@@ -64,3 +71,4 @@ updated: 2026-11-24
 - Claude Code 세션 자동 캡처 (/home/yunho/.claude/projects/-home-yunho/memory)
 - Claude Code 세션 자동 캡처 (/home/yunho, 2026-11-15)
 - Claude Code 세션 자동 캡처 (/home/yunho/.claude/projects/-home-yunho/memory, 2026-11-24)
+- Claude Code 세션 자동 캡처 (/work/files/downloads, 2026-11-30)
