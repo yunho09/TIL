@@ -84,6 +84,28 @@ export default {
 
 - 다른 언어 도구: PIT(Java·Kotlin), mutmut(Python), cargo-mutants(Rust), Infection(PHP), Gremlins(Go), Stryker.NET(C#)
 
+## 판정과 점수 계산
+
+- **잡았다(killed)** = 변형 코드에서 테스트가 **실패**. 평소와 반대로, 일부러 망가뜨렸으니 실패해야 좋다
+- Stryker는 정답을 모른다. **정답은 테스트의 `expect` 기대값**이고 Stryker는 통과/실패만 본다. 버그 결과를 기대값으로 베끼면 그대로 정답이 된다
+- 점수 = 잡은 것(killed+timeout) ÷ (잡은 것 + survived + no coverage)
+- **Ignored**(제외 주석)와 compile error는 계산에서 빠진다
+
+## Equivalent mutant와 제외 주석
+
+- 코드를 바꿨는데 **동작이 원본과 똑같은** 변형. 어떤 테스트로도 못 잡는다
+  - 1씩 증가하는 루프의 `i < n` → `i !== n` ((Claude 보충) 개념 설명용. Stryker의 `EqualityOperator`가 `!==`를 만든다는 뜻은 아님)
+  - 윗줄에서 `null`을 이미 걸렀는데 아래의 `amount !== null`을 `true`로
+  - 빈 배열 조기 반환을 지워도 뒤의 `map`이 빈 배열을 돌려주는 경우
+- Stryker는 스스로 판별하지 못해 **survived로 세고 점수가 깎인다** (진짜 8개를 다 잡고 동등 변형이 2개면 80%)
+- 제외하려면 주석에 **이유를 꼭 적고** 리뷰에서 확인한다 (남발하면 진짜 구멍까지 숨김)
+
+```ts
+// Stryker disable next-line EqualityOperator: i는 1씩 증가하므로 동일
+```
+
+- 로그 문구 상수처럼 잡을 수는 있어도 잡을 필요가 없는 변형은 넘어간다
+
 ## 비용과 한계
 
 - 시간 ≈ mutant 수 × 테스트 실행 시간. 5분짜리 테스트에 mutant 1,000개면 약 83시간
@@ -114,6 +136,22 @@ export default {
 - 예: "예약 생성" 기능 안의 `validation.ts`, `toCreateRequest.ts`, `format.ts`가 각각 단위 테스트 대상
 - 함수만 가능한 것은 아님 (zustand 스토어, React 훅, 컴포넌트, API 호출도 가능하나 난이도·도구가 다름)
 
+| 대상 | 실행 방법 | 추가 준비 |
+|---|---|---|
+| 순수 함수 | 입력 넣고 출력 비교 | 없음 (Node 환경) |
+| zustand 스토어 | `getState()`로 읽고 액션 직접 호출 | 없음. **`beforeEach`에서 `setState`로 초기화** (테스트끼리 상태 공유) |
+| React 훅 | `renderHook` + `act` | `@testing-library/react`, `jsdom`, 훅이 쓰는 provider(`useSearchParams`면 `MemoryRouter`) |
+
+- `toggle()`을 한 번만 부르고 `true`만 확인하면 일부 변형이 살아남을 수 있다. 양방향을 확인
+- URL 상태 훅(`useListSearchParams`)은 "기본값이면 URL에서 지운다" 같은 규칙까지 확인해야 `===`·`delete` 변형이 잡힌다
+
+## vitest
+
+- 단위 테스트를 짜는 문법이자 실행기(러너). `test`·`expect`·`toBe` 문법은 Playwright와 비슷
+- **Vite에 내장된 것이 아니라** 같은 팀이 만든 별도 패키지 (`yarn add -D vitest`)
+- `vite.config.ts`를 그대로 읽어 경로 별칭·TS 변환·플러그인을 다시 설정하지 않아도 됨. jest는 따로 맞춰야 함
+- 역할: **vitest**(테스트 작성·실행) → **Stryker**(vitest를 반복 호출해 테스트를 검사). **Playwright**는 e2e로 유지
+
 ## ToyVillage-Admin-FE 도입 검토 (2026-11-29)
 
 세션 시점의 코드 확인 결과:
@@ -128,12 +166,41 @@ export default {
 - 화면·흐름은 기존 e2e, API 계약은 기존 API 하네스가 계속 담당
 - 순서: vitest 도입 → 순수 함수 단위 테스트 → Stryker
 
-**아직 안 정한 것** (운영 강도, Claude 추천은 B였고 사용자 답 전에 세션 중단)
+**운영 강도 선택지**
 
 - A: 로컬 명령(`test:unit`, `test:mutation:changed`)+하네스 규칙, CI에는 단위 테스트만
 - B: A + PR마다 CI가 바뀐 로직 파일만 돌려 리포트 (막지 않음)
-- C: B + 점수 미달이면 PR 차단 (equivalent mutant로 억울하게 막힐 위험, 점수 맞추기 테스트)
-- "이 도입으로 어떤 문제를 줄이고 싶은가"도 미답
+- C: B + 점수 미달이면 PR 차단
+
+**제안 흐름 (B안 기준)** — 설계 문서 승인 전이라 확정 아님. "이 도입으로 어떤 문제를 줄이고 싶은가"도 미답
+
+- **PR 1**: vitest·Stryker 설정 + 상위 5개 파일(위 후보) 테스트 + 명령 `test:unit`·`test:mutation`·`test:mutation:changed`(뒤 둘은 직접 만드는 스크립트) + CI + 하네스 규칙. 나머지 파일은 이후 PR로
+  - 5개만 먼저 하는 이유: 환경 문제(경로 별칭, eslint boundaries, tsconfig, CI의 변경 파일 탐지)를 작게 확인, 허수 테스트 양상을 보고 규칙 보완 후 확대, 기대값을 사람이 리뷰할 수 있는 크기, 조건·날짜 계산이 많은 중요한 파일 우선
+- **설정**: `incremental: true`, `reporters`에 html 포함, `types`·`mock`·`queryKeys`·`use*.ts`는 `mutate`에서 제외
+- **테스트 작성 규칙**: 구현 결과를 베끼지 말고 기획·UI 문구 기준으로 기대값 작성, `toBeDefined()`·`toBeTruthy()`만 쓰는 테스트 금지, 경계값(0, 빈 문자열, 시작=종료) 필수
+- **로컬**: 고치기 위해 실행 (바로 보강·재실행). 에이전트가 스스로 돌리도록 `harness/shared/code-rules.md`에 규칙 추가. 부담되면 로컬은 선택으로 시작 가능
+- **CI**: 잊어도 돌고 결과가 PR에 남는 안전망
+  - 단위 테스트는 기존 `check` job에 추가, **실패하면 PR 차단**
+  - mutation은 별도 job, `pull_request`에서만, develop 대비 바뀐 로직 파일만 (`actions/checkout`의 `fetch-depth: 0` 필요), **막지 않음**
+- **주 1회 정도** 전체 실행(수동)으로 점수 추이 확인 → 현실적 기준이 보이면 C 전환 검토, 범위 확대(스토어 → 로직 있는 훅)
+
+**점수로 PR을 막지 않자고 추천한 이유**
+
+- equivalent mutant 때문에 테스트가 멀쩡해도 미달할 수 있음
+- 바뀐 파일만 돌리면 mutant가 적어 점수가 크게 흔들림 (3개 중 1개 생존이면 67%)
+- 단위 테스트 0개에서 시작해 기준을 정할 근거가 없음
+- 점수 맞추기용 테스트가 생김. 실제로 볼 것은 점수보다 **살아남은 mutant 목록**
+
+**리포트를 보는 곳**
+
+| 방법 | 특징 |
+|---|---|
+| CI 로그 | 설정 없이 됨. 직접 열어야 해서 잘 안 봄 |
+| HTML 리포트 (artifact) | 가장 자세함. 내려받아야 함. 로컬은 `reports/mutation/mutation.html` |
+| GitHub Job Summary | 실행 페이지에 바로 표시, 추가 권한 불필요. JSON 결과를 마크다운으로 바꾸는 스크립트 필요 |
+| PR 댓글 | 가장 눈에 띔. `pull-requests: write` 권한(현재 `contents: read`)과 댓글 갱신 처리 필요 |
+
+- 처음에는 Job Summary + HTML artifact 추천
 
 ## 관련
 

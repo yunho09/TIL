@@ -2285,3 +2285,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[뮤테이션-테스트와-StrykerJS]]
 - 갱신: index.md — 프론트엔드/테스트에 새 페이지 추가
 - 비고: 브레인스토밍 스킬 원문과 반복 설명은 제외. ToyVillage 도입은 CI 강도(A/B/C) 미정 상태로 세션이 중단됨. 코드·velog 글은 재확인하지 않고 캡처 기준이며, 예시 mutant 표는 실행 결과가 아닌 설명용. `프론트엔드/테스트/`는 10개를 넘어 분할 후보.
+
+## 2026-11-29 21:23 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/ToyVillage-Admin-FE)
+- 갱신: [[뮤테이션-테스트와-StrykerJS]] — 점수 계산, equivalent mutant와 제외 주석, vitest, zustand 스토어·React 훅 테스트법, ToyVillage CI·PR 분할 제안 흐름과 근거 추가
+- 갱신: index.md — 위 페이지 요약 갱신
+- 비고: 19:45에 반영한 내용은 반복하지 않음. 'CI 강도 미정·답 전 중단' 서술은 이후 대화에 맞춰 'B안 기준 제안, 설계 승인 전'으로 바꿈. 출처 미확인인 구글 85% 수치는 제외. 코드·CI 설정은 재확인하지 않고 캡처 기준.
