@@ -1,6 +1,6 @@
 ---
 tags: [공모전, AI영상, HyperFrames, MeloTTS, Figma-AI, 검수]
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 
 # 공모전 AI 영상 제작 파이프라인 (HyperFrames + Figma AI + MeloTTS) 과 검수 체크
@@ -168,6 +168,16 @@ updated: 2026-11-28
 - 아이디어·장치는 하나, 길이 2~10분. 팔레트·캐릭터 모델의 일관성이 가장 많이 칭찬받았다.
 - 감정은 얼굴보다 자세·실루엣·음악·카메라로. AI에 대한 철학 독백은 감점 요인.
 - 심사평 원문은 대부분 확인하지 못했다.
+
+## 새 영상은 그림체·형식·캐릭터를 매번 바꾼다 (2026-11-28 사용자 피드백, 2026-11-30 ingest)
+- 사용자 원문(다른 세션이 전달): "AI 영상 만드는 거 너무 다 똑같은 캐릭터에 똑같은 형식이어서, 다른 느낌도 좀 다른 거 참고해서 해 보라."
+- 전달 세션의 진단: 거의 다 같은 로우폴리 인물 + 생중계·게임 오버레이 + 담담한 내레이션·반전 틀이었다.
+- **적용**: 새 영상마다 다른 레퍼런스 2~3개를 먼저 찾아 고르고, 그림체·형식·캐릭터를 이전 작품과 겹치지 않게 새로 정한다. 완성한 영상은 다시 만들지 않는다. 위의 "리트냥이식 틀" 참고를 기본값처럼 반복하지 않는다 (Claude 보충).
+
+## 셸·파이썬 환경 함정 (2026-11-30 ingest)
+- zsh는 `$변수`에 담은 명령을 단어 분리하지 않아 `node …/plugin-cli.mjs`를 변수로 부르면 실패한다 → `hf(){ node … "$@"; }` 함수로 만든다. CLI 위치는 `~/.claude/plugins/cache/hyperframes/hyperframes/0.9.71/skills/hyperframes/scripts/plugin-cli.mjs`.
+- zsh에서 `--include=*.md`는 따옴표 없이 쓰면 글로브 단계에서 실패한다.
+- brew `python3`에는 PIL·numpy가 없다 → PIL은 `/usr/bin/python3`, numpy·soundfile은 MeloTTS venv(`/data/dev-home/melotts/venv/bin/python`).
 
 ## 관련
 - [[공모전-AI-영상-11-30-마감-5건-판정과-제출-준비-2026-11]] — 11/30 마감분 판정과 제출 준비
