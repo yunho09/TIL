@@ -2312,3 +2312,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[뮤테이션-테스트와-StrykerJS]] — 라이브러리 PR #305의 `yarn.lock` diff가 커진 이유와 Stryker를 빼는 선택지 추가
 - 갱신: index.md — 위 페이지 요약 갱신
 - 비고: 나머지 대화는 11-29 19:45·21:23·22:38 항목에 이미 반영되어 반복하지 않음. 줄 수·패키지 수는 재확인하지 않고 캡처 기준. 해당 페이지가 280줄을 넘어 분할 후보(개념 / ToyVillage 도입 검토).
+
+## 2026-11-30 09:32 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead)
+- 갱신: [[xquare-openapi-frontend/프로젝트-현황]] — #88 머지로 OPN-108 시작 가능, Linear 상태 정리, 팀에서 정리할 OPN-125·137
+- 갱신: index.md — 위 페이지 요약
+- 비고: 등급표 반영·PR #103·승인 PR 머지·백엔드 대기 항목은 11-27·11-29 항목에 이미 반영되어 반복하지 않음. PR·Linear 상태는 재확인하지 않고 캡처 기준. 해당 페이지가 60KB를 넘어 분할 후보.
