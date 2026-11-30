@@ -7,6 +7,8 @@ updated: 2026-11-28
 
 v1에서는 프론트가 Gemini를 직접 불러 API 키가 브라우저 번들에 노출됐다. 이를 서버로 옮기면서 v1의 프롬프트·파싱·필터·다양성 선택 로직을 그대로 이식했고, 이후 냉장고 DB 연동·저장·상세 조회·재료 수정/삭제까지 단계별로 붙였다. 결정과 근거, 최종 API 모양, 리뷰에서 나온 함정을 정리한다.
 
+> **(2026-11-30)** AI 호출은 Gemini에서 Claude API로 교체됐다(bium-be #153). 아래 Gemini 설명은 교체 전 기록이다 → [[Bium/Gemini에서-Claude-API-전환과-MonoRouter-2026-11-30]]
+
 ## 단계와 결정 (PR 흐름)
 - **#3 (PR #7)**: Gemini 클라이언트 + v1 추천 로직 이식 + 호출 제한. 당시 냉장고 엔티티(#4)가 없어 **재료를 요청 본문으로 받는 임시 API**였다. 팀 공통 오류 형식(`{success,data,error}`)이 먼저 머지된 걸 확인하고 **main 기준으로 rebase해 팀 `ErrorCode`/`GlobalExceptionHandler`를 쓰도록 맞춤**(같은 이름 클래스 두 벌·API마다 다른 오류 형식을 막기 위해). 레시피 전용 핸들러는 지움.
 - **#8 (PR #13)**: 요청 본문 재료 → **로그인한 사용자의 냉장고(`fridge_items`)에서 읽기**로 전환, 추천 결과를 `recipes`/`recipe_ingredients`에 저장, `GET /api/recipes/{id}` 추가. 로그인 없이 열어 둔 추천 경로를 제거.
