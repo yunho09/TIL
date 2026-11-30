@@ -257,7 +257,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[Bium/BE-버그-점검-재료명-매칭-시세-CORS-2026-11-28]] — 재료명 `contains` 매칭이 배추/양배추·두부/순두부를 같게 본 버그와 예외 쌍·계란→달걀 정규화(부작용 포함), 품종 별칭 시세 오표시, ngrok `.dev` CORS 누락과 테스트 yml이 main을 가리는 함정, 각자 통과한 PR이 합치면 실패 (2026-11-28)
 - [[Bium/FE-BE-전체-기능-점검과-병렬-수정-2026-11-28]] — FE·BE 4영역 대조(계약·권한 정상)와 원인: 저장 안 한 알림 기본값은 스케줄러가 못 봄, 발송 전 `lastSentDate` 갱신, 비공개 전환 뒤 내 댓글·좋아요 취소 404, 지난 재료 우선 차감, 레시피 목록 localStorage; 병렬 수정 중 작업 폴더 소실·합치면 깨지는 PR·사용량 한도 중단 (2026-11-28)
 - [[Bium/Gemini에서-Claude-API-전환과-MonoRouter-2026-11-30]] — Gemini→`claude-opus-5-5` 전환 결정(temperature 삭제, effort low, 거절 fallback, 게이트웨이용 `X-Api-Key`), MonoRouter 연결·실측(추천 약 40초, 3회 538크레딧), HEIC 거절·큰 사진 축소, 재료별 주기·레시피 설계 페이지의 후속 (2026-11-30)
-- [[Bium/기능-머지와-UI-가독성-개편-2026-11-30]] — 내 냉장고 좋아요 금지·메일 재시도·구매 주기·부분 차감 규칙, 화면 결정, 다크 모달 배경막 뿌예짐(`--scrim`)·`.env` 누락 TypeError 원인, 미결정 사항 (2026-11-30)
+- [[Bium/기능-머지와-UI-가독성-개편-2026-11-30]] — 내 냉장고 좋아요 금지·메일 재시도·구매 주기·부분 차감 규칙, 화면 결정, 다크 모달 배경막 뿌예짐(`--scrim`)·`.env` 누락 TypeError 원인, 미결정 사항, worktree 34개 일괄 정리 기준과 PR 없이 남은 브랜치 6개 (2026-12-01)
 
 ### 프로젝트/xquare-infra-frontend-v3
 - [[xquare-infra-frontend-v3/PVE-컨테이너-관리-페이지-퍼블리싱-결정과-PR-운영]] — `/container`·`/container/create` 퍼블리싱: 스택 PR(#191/#192)이라 base가 develop이 아니면 CI 안 돎, 커밋 분할 시 커밋마다 `tsc -b`·diff 동일 확인, `.omc/` 커밋 혼입 사고와 `.git/info/exclude` 로컬 제외, API 가짜 응답+가짜 토큰으로 시안 크기 캡처 대조, Figma 한도로 VM을 임의 구현했다가 한도 해제 후 시안에 맞춘 사례, 생성 버튼 필수값 활성화 결정, 푸시된 커밋·PR에서 Claude 표기 지우기(트리 동일 대조, 해시 변경, force-with-lease), **(2026-11-25 보충)** base만 바꾸면 CI가 안 돌아 PR 닫았다 재오픈으로 해결, 머지 후 스테이징 자동 배포·브랜치 수동 삭제, CodeRabbit 지적 3건(Swap 0 `min` 검증·카드 방향키/roving tabindex·`autoComplete="new-password"`) (2026-11-25)
