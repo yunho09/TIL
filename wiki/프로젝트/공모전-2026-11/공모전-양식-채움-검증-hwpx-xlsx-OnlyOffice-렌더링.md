@@ -1,6 +1,6 @@
 ---
 tags: [hwpx, xlsx, OnlyOffice, 공모전, 문서자동화]
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 
 # 공모전 양식 채우기 — hwpx 수정 검증, xlsx 가독성, OnlyOffice 렌더링 확인
@@ -113,6 +113,13 @@ updated: 2026-11-28
 - 양식 내려받기: `fipa.or.kr`은 curl이 막혀 Chrome으로, missingkorea.org 첨부는 세션 쿠키와 Referer가 필요해 공지 페이지를 먼저 연다.
 - `python3 -I`에서 olefile이 안 보이면 `/usr/bin/python3`(dist-packages)를 쓴다.
 
+## hwpx XML에 서명 그림 직접 넣기와 한컴독스 PDF 받기 (2026-11-28 작업, 2026-11-30 ingest)
+- **넣는 법**: `section0.xml`에 `hp:pic`(`binaryItemIDRef="sign1"`) 삽입 + `BinData/sign1.png` 추가 + `Contents/content.hpf`의 manifest에 항목 등록. `mimetype` 무압축 규칙은 그대로.
+- **글자처럼 취급(`treatAsChar=1`)은 줄 높이를 바꾼다** → 띄운 그림으로: `textWrap=IN_FRONT_OF_TEXT`, `treatAsChar=0`, `horzAlign=RIGHT`, `horzOffset 1900`, `vertOffset -700` (이 서식에서 맞춘 값).
+  - **상충하는 정보**: 위 "서명·그림 삽입 추가 확인" 절은 웹한글 표 칸에서 '글자처럼 취급'이 해결책이었다. 서식마다 다르므로 PDF로 눈 확인한다 (Claude 보충).
+- 시스템 파이썬에 lxml이 없으면 `uv run -q --with lxml --with pillow python -I`.
+- **한컴독스 PDF**: 파일 메뉴 → "PDF로 다운로드"는 몇 초 뒤 `~/Downloads`에 생긴다. **탭을 너무 일찍 닫으면 다운로드가 사라진다.**
+
 ## 관련
 - [[공모전-정책-제안서-검수에서-걸린-사실-오류-유형-2026-11]]
 - [[같이핏-웹앱-배포-전-점검과-unslop-리디자인]]
@@ -122,5 +129,6 @@ updated: 2026-11-28
 
 ## 출처
 - Claude Code 세션 자동 캡처 (/home/yunho/contests/2026-11)
+- Claude Code 세션 자동 캡처 (/work/code/contests/2026-11) — 2026-11-28 작업
 - Claude Code 세션 자동 캡처 (/home/yunho/contests/2026-11/reports) — 2026-11-24 세션
 - Claude Code 세션 자동 캡처 (/home/yunho/.config/Claude/scratch-workspaces/68eef3b8-da94-4db5-b563-9565e29705a3/4cebf249-3d72-4a77-a55b-e742194ef06a/scratch-2026-11-20-82365a)
