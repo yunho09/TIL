@@ -1,6 +1,6 @@
 ---
 tags: [테스트, 뮤테이션테스트, StrykerJS, 단위테스트, ToyVillage]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 뮤테이션 테스트와 StrykerJS
@@ -272,6 +272,14 @@ export default {
 - `vitest` ^5.1.2 (지원 Vite 범위에 현재 8.1.3 포함), `@stryker-mutator/core`·`@stryker-mutator/vitest-runner` ^10.1.1
 - `yarn install --immutable`·lint·typecheck 통과, `vitest`·`stryker` 명령 실행 확인. 세션 종료 시점에 CI 결과와 머지는 미확인
 
+**라이브러리 3개인데 diff가 큰 이유** (세션 보고 기준)
+
+- 직접 고친 것은 `package.json`의 라이브러리 이름 세 개뿐이고, 늘어난 줄은 거의 `yarn.lock`(+1,600줄 정도, 자동 생성)
+- 전이 의존성까지 설치됨: lock 항목 약 150개, 새 패키지 119개(33MB). 특히 Stryker는 코드를 분석·변형하느라 Babel 계열을 많이 쓴다
+- `yarn.lock`은 정확한 버전과 해시를 적는 파일이라 **반드시 커밋**한다 (CI의 `yarn install --immutable` 기준). 리뷰는 `package.json` 변경 줄을 보면 됨
+- 전부 `devDependencies`라 배포 번들에는 안 들어감
+- PR을 줄이려면 `vitest`만 남기고 Stryker 두 개를 빼는 선택지를 제안함 (세션 종료 시점에 미답)
+
 ## 관련
 
 - [[ToyVillage-Admin-FE/프로젝트-현황]]
@@ -281,5 +289,5 @@ export default {
 
 ## 출처
 
-- Claude Code 세션 자동 캡처 (/work/code/project/ToyVillage-Admin-FE), 2026-11-29
+- Claude Code 세션 자동 캡처 (/work/code/project/ToyVillage-Admin-FE), 2026-11-29, 2026-11-30
 - https://velog.io/@k-svelte-master/ai-generated-tests-mutation-testing (세션에서 요약한 내용을 옮김)
