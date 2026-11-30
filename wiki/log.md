@@ -2324,3 +2324,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[xquare-openapi-frontend/프로젝트-소개서용-팀-구성과-백엔드-스택-2026-11-30]]
 - 갱신: index.md — 새 페이지 추가
 - 비고: 소개서 본문 전문과 중간 수정본은 제외하고 확인 사실·가정 구분만 남김. 레포는 재확인하지 않고 캡처 기준.
+
+## 2026-11-30 12:26 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead)
+- 갱신: [[xquare-openapi-frontend/프로젝트-현황]] — 마이페이지 키 갱신(PR #105) 구현·한계, 등급표 반영 뒤 남은 불일치, GitHub 이슈 생성 여부 상충
+- 갱신: index.md — 위 페이지 요약
+- 비고: 등급표 반영·승인 PR 머지·백엔드 대기·Linear 상태 정리는 이전 항목에 반영되어 반복하지 않음. pkill 자기 셸 종료도 기존 기록이 있어 제외. 코드·PR·Linear는 재확인하지 않고 캡처 기준. 해당 페이지가 60KB를 넘어 분할 후보.
