@@ -2438,3 +2438,12 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[Bium/기능-머지와-UI-가독성-개편-2026-11-30]] — worktree 일괄 정리 기준(34개 삭제, 원격 브랜치 유지)과 PR 없이 커밋이 남은 브랜치 6개 추가
 - 갱신: index.md — 위 페이지 요약 보강
 - 비고: 새 페이지 없음. 열린 세션 목록은 일회성 상태라 제외.
+
+## 2026-12-01 08:32 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead)
+- 생성: [[xquare-openapi-frontend/활용신청-동선-빈틈과-이용-등급-규칙-정정-2026-12-01]]
+- 갱신: [[xquare-openapi-frontend/선생님-피드백-접근권한-3단계와-프로젝트별-키-2026-11-20]] — 공개 단계도 신청을 받는다는 정정을 상충 절에 추가
+- 갱신: [[xquare-openapi-frontend/프로젝트-현황]] — #103·#105 머지 이후 상태와 자습감독 선생님 조회 유지 결정
+- 갱신: [[Figma-Dev-Mode-MCP]] — use_figma의 글꼴 제약
+- 갱신: index.md — 새 페이지 추가, Figma 요약 보강
+- 비고: 앞부분의 11/29~30 내용은 이전 ingest에 반영돼 제외. "중간/교내" 명칭과 공개 API 키 필요 여부는 미확정으로 남김. 담당자 실명·메일, 스킬 안내문, 일회성 지시는 제외.

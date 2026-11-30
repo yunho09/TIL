@@ -1,6 +1,6 @@
 ---
 tags: [figma, mcp, design-to-code]
-updated: 2026-11-11
+updated: 2026-12-01
 ---
 
 # Figma Dev Mode MCP
@@ -45,5 +45,12 @@ Figma 시안의 이미지를 코드에 그대로 박아 넣을 때(하드코딩 
 - 기존 PDF가 Chrome 인쇄본이고 HTML 원본이 없으면 Figma 재내보내기의 쪽 크기가 달라진다(A4 595×842pt → 794×1123pt, 인쇄 시 A4로 축소). 이전 파일은 덮어쓰지 말고 날짜·구성별로 이름을 구분해 둔다.
 - Plugin API 텍스트 수정은 폰트 로드 → `await` → 변경 → 노드 ID 반환 순서. 숫자 자릿수가 같으면 레이아웃이 안 밀려, 줄바꿈이 바뀐 곳만 스크린샷으로 확인하면 충분했다.
 
+## `use_figma`로 글자를 못 바꾸는 글꼴 (2026-12-01 추가)
+- claude.ai Figma MCP의 `use_figma`는 노드의 글꼴을 로드할 수 있어야 글자를 바꾼다. **Pretendard Variable**처럼 그 실행 환경에 없는 글꼴의 텍스트는 수정할 수 없었고, 그 글자를 담은 카드를 새로 만드는 작업도 막혔다.
+- 스크립트가 중간에 이 오류로 실패하면 **아무것도 바뀌지 않는다**(전부 되돌림). 막히는 레이어(예: 사이드바)를 빼고 다시 실행한다.
+- 색만 바꾸려 해도 걸려, 한 곳은 사용자에게 알리고 글꼴을 옆 항목과 같은 것으로 바꿔 처리했다. 못 바꾼 곳은 레이어 이름을 적어 사람이 직접 고치도록 넘긴다.
+- 사례: [[활용신청-동선-빈틈과-이용-등급-규칙-정정-2026-12-01]]
+
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2, /data/project/xquare-openapi-frontend)
+- Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead, 2026-12-01)
