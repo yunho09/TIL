@@ -2358,3 +2358,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[Bium/레시피-추천-API-Gemini-서버-이전-설계]], [[Bium-백엔드-연동-기술-메모]] — Claude API 교체 안내
 - 갱신: index.md — 새 페이지 2개 추가
 - 비고: 작업 지시·테스트 계정·키·세션에 불린 스킬 문서는 제외. 코드·PR은 다시 확인하지 않고 캡처 속 보고 기준. 백그라운드 명령 2시간 한도는 기존 페이지에 있어 생략. `프로젝트/Bium/`은 10개를 넘어 분할 후보.
+
+## 2026-11-30 18:48 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/JKYMHS-Backend/develop-2)
+- 갱신: [[Spring-Security-JWT-로그인-잠금-리프레시-토큰-설계-함정]] — `Authorization: Bearer` 접두어 판정 동작 보충
+- 갱신: index.md — 위 페이지 요약 보강
+- 비고: 새 페이지 없음. 배포·자동 배포·MySQL/Redis 구성, 구글 OAuth·flush, 토큰 저장 위치, 주석 규칙(PR #35)은 기존 페이지에 이미 있어 제외(주제별 대조이며 문장 단위 전수 대조는 아님). 코드·서버는 다시 확인하지 않고 캡처 속 내용 기준.

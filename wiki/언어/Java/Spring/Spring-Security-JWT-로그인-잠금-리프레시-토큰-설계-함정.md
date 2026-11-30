@@ -1,6 +1,6 @@
 ---
 tags: [Spring, Security, JWT, Redis, Testcontainers, MySQL]
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 # Spring Security JWT 인증 구현 — 로그인 잠금·리프레시 토큰 설계와 리뷰에서 재현된 함정
 
@@ -103,6 +103,11 @@ Spring Boot 4.1 / Security 7.1 / jjwt 0.13 기반 인증을 구현하고 별도 
 - 구글 로그인 순서: 앱이 구글 동의 화면을 열어 **일회용 인가 코드(`code`)**를 받음 → 서버로 `{code, redirectUri}` 전송 → **서버**가 `code`+client secret(서버에만 있는 비밀키)을 구글에 보내 이메일·구글 고유 ID를 받음(code만으로는 누구인지 알 수 없어 교환은 서버가 한다). `redirectUri`는 동의 화면을 열 때 쓴 값과 같아야 구글이 받아 주므로 앱이 같이 보낸다. 결과는 LOGGED_IN / SIGNED_UP / LINK_REQUIRED(같은 이메일의 기존 계정 → 비밀번호 확인 후 `/link`).
 - 토큰 전달 방식: 액세스(30분)는 응답 본문 → FE가 `Authorization` 헤더에 넣음(스크립트가 읽어야 하고 짧아서 위험이 작음), 리프레시(14일)는 `HttpOnly` 쿠키 → 브라우저가 자동 전송. 쿠키는 자동 전송이라 CSRF 대가가 있어 `SameSite=Lax`·`Path=/api/auth`·CORS 허용 목록을 함께 둔다.
 - 리프레시 토큰 발급(`TokenService.issue`): 액세스 토큰 생성 → `SecureRandom` 32바이트를 Base64URL 43자로 → 만료 14일 → `refresh_tokens`에 **해시만** 저장(기기=로그인마다 한 행) → 원문 두 개를 `IssuedTokens` record로 묶어 반환(원문은 앱만 보유).
+
+### `Authorization: Bearer` 헤더 파싱 (2026-11-30 보충)
+- `Bearer`("소지자")는 인증 방식 이름: **토큰을 가진 사람을 그 사용자로 인정**하므로 훔친 사람도 그대로 쓸 수 있다(액세스 토큰을 30분으로 짧게 두는 이유). 다른 방식으로 아이디·비밀번호를 담는 `Basic` 등이 있다.
+- 이 프로젝트의 `JwtAuthenticationFilter`는 `header.startsWith("Bearer ")`로 판정해 **대문자 B+공백 한 칸이 정확해야** 한다. `bearer`나 공백 누락은 "토큰 없음"으로 처리돼, 로그인 필요 API에서 만료·위조 사유 없는 401이 난다. 로그인 없이 쓰는 API(`GET /api/contents` 등)는 토큰이 잘못돼도 비로그인 요청으로 그대로 처리된다.
+- (Claude 보충) HTTP 표준(RFC 7235)상 인증 방식 이름은 대소문자를 구분하지 않으므로, 위 동작은 이 구현이 더 엄격한 것이다.
 
 ## 토큰 저장 위치 비교와 이 프로젝트의 선택 (2026-11-25)
 - **역할 차이가 선택의 출발점**: 액세스 토큰(30분, JWT, API 호출마다 `Authorization: Bearer`)은 털려도 최대 30분, 리프레시 토큰(14일, 32바이트 랜덤, DB 확인, 새 액세스 토큰 발급 전용)은 털리면 14일간 계속 발급받아 가므로 **리프레시를 더 꼭꼭 숨기는 게 핵심**. 공격은 **XSS**(악성 스크립트가 브라우저 값을 읽음)와 **CSRF**(다른 사이트가 브라우저를 시켜 요청, 브라우저가 자동으로 붙이는 쿠키 인증에서만 문제)만 기억하면 된다.
