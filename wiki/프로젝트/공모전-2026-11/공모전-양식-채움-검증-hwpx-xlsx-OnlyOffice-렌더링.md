@@ -24,6 +24,7 @@ updated: 2026-11-30
 
 ## OnlyOffice로 렌더링 확인 (데스크톱 화면 조작 불가일 때)
 - 화면을 못 열면 OnlyOffice 변환 엔진으로 PDF를 만들어 이미지로 바꿔 본다(화면 렌더링과 같은 엔진). 글꼴 목록 파일 `AllFonts.js`를 찾아 지정해야 변환이 되는 경우가 있었다.
+- **x2t 실행 조건**: converter 디렉터리에서 실행하고 `m_sAllFontsPath=~/.local/share/onlyoffice/desktopeditors/data/fonts/AllFonts.js`를 지정한다. 없으면 v8 `Empty MaybeLocal`로 죽었다. 출력 형식 코드는 513=PDF, 65=DOCX, 260=CSV(수식을 재계산하지 않음).
 - xlsx는 PDF가 **첫 시트만** 담기므로 시트별 복사본을 만들어 각각 렌더링하고, 한 페이지에 다 들어와 글자가 작으면 해상도를 올려 칸 경계를 확대한다. hwpx 확인에도 같은 방법 사용 가능(래퍼 스크립트 `tools/oo_convert.sh`).
 - 윈도우 엑셀은 맑은 고딕 줄 간격이 더 넓어 다르게 보일 수 있어 아래 여백을 일부러 남긴다. 근사치임을 보고에 밝힌다.
 - 한글 파일명에서 OnlyOffice가 죽는 문제는 [[OnlyOffice-한글-파일명-크래시-fontconfig-캐시]] 참고.

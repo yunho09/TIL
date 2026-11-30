@@ -32,6 +32,8 @@ updated: 2026-11-21
 - zsh는 변수를 단어 분리하지 않아 `for d in $LIST` 식 반복이 한 덩어리로 처리돼, 옛 판 두 개 대신 **최신판을 두 번** 받았다 → 날짜를 직접 넣어 재다운로드. (배열/`${=VAR}` 필요)
 - 과거 판은 현재 판과 받는 경로가 달라 0바이트 파일이 내려왔다 → 서버 응답을 확인하고 이력 팝업의 키로 받음.
 - 받은 데이터는 신뢰하지 않는 입력으로 취급(압축 풀어 표로 읽기만, 실행 금지).
+- **data.go.kr 파일을 로그인 없이 받는 흐름**(2026-11 확인, 비공식 경로라 바뀔 수 있음): 상세 페이지 → `/tcs/dss/selectFileDataDownload.do` → `/cmm/cmm/check-limit.json` → `/cmm/cmm/fileDownload.do`.
+- **과거 판**: `/tcs/dss/selectHistAndCsvData.do`로 목록을 받고 `/tcs/dss/selectDpkDetailInfo.do`로 `fn_fileDataDown` 인자를 얻는다. 0바이트의 원인은 `atchFileId`가 None이었던 것.
 
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/downloads)
