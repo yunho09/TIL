@@ -2318,3 +2318,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[xquare-openapi-frontend/프로젝트-현황]] — #88 머지로 OPN-108 시작 가능, Linear 상태 정리, 팀에서 정리할 OPN-125·137
 - 갱신: index.md — 위 페이지 요약
 - 비고: 등급표 반영·PR #103·승인 PR 머지·백엔드 대기 항목은 11-27·11-29 항목에 이미 반영되어 반복하지 않음. PR·Linear 상태는 재확인하지 않고 캡처 기준. 해당 페이지가 60KB를 넘어 분할 후보.
+
+## 2026-11-30 11:56 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/spurdog)
+- 생성: [[xquare-openapi-frontend/프로젝트-소개서용-팀-구성과-백엔드-스택-2026-11-30]]
+- 갱신: index.md — 새 페이지 추가
+- 비고: 소개서 본문 전문과 중간 수정본은 제외하고 확인 사실·가정 구분만 남김. 레포는 재확인하지 않고 캡처 기준.
