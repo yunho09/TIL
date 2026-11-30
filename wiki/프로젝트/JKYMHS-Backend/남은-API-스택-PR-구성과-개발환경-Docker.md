@@ -22,6 +22,7 @@ updated: 2026-11-10
 - **머지 순서**: 아래쪽 PR부터 **merge commit**으로. squash하면 위에 쌓인 PR이 전부 꼬인다. 인증 PR과 #16·#18이 만나는 지점에서 `ErrorCode.java`·`application.yml`·`.env.example`이 한 번 충돌하며 양쪽을 다 남기면 되고, 해결본이 #22 머지 커밋에 이미 있다.
 - **공통 기반을 따로 뺀 이유**: 여러 브랜치가 동시에 고치면 충돌이 나는 파일(특히 `ErrorCode`)을 한 번에 정의해 두고 나머지는 쓰기만 하게 한다. 같은 code에 문구를 상황별로 바꿔 던지는 3인자 `CustomException(ErrorCode, message, description)`을 쓴다. 422는 Spring 7에서 `UNPROCESSABLE_ENTITY`가 deprecated라 `UNPROCESSABLE_CONTENT`.
 - 공통 기반 요소: `CodeEnum`+`@JsonValue`·컨버터(없는 enum 값 → 400 "입력값이 올바르지 않습니다."), `CursorCodec`(base64url JSON, 변조 시 400 `INVALID_CURSOR`, 숫자가 Integer/Long/Double로 섞여 나와 `requireLong` 등 헬퍼 필수)·`CursorPage{items,nextCursor,hasNext}`, KST `Clock` 빈, `batch.enabled`로 켜는 스케줄링, `async.enabled=false`면 `SyncTaskExecutor`(→ AFTER_COMMIT 리스너가 인라인 실행되므로 그 안의 DB 쓰기는 `REQUIRES_NEW`), 도메인 간 이벤트(`UserWithdrawnEvent` 등)와 행동 가중치(조회 1·찜 3·일정 저장 5·방문 만족 10·불만족 -3).
+- **설계 이유(PR #16 읽기, 2026-11-30)**: `Clock` 빈은 서버 시간대가 달라도 한국 날짜(축제 진행·D-day)로 계산하고 테스트에서 시간을 고정하려고 `LocalDate.now(clock)`을 쓴다. 비동기 스레드 풀은 **기능마다 따로** 만든다(같이 쓰면 오래 걸리는 AI 추천이 행동 기록 같은 짧은 작업을 막음). 이벤트는 회원 탈퇴 때 회원 도메인이 다른 도메인의 Repository를 부르지 않게 하려는 것이며, 같은 트랜잭션에서 동기 처리라 중간 실패 시 전부 롤백된다. 개념 상세는 [[커서-기반-페이지네이션]], [[Spring-enum-FE값-매핑-CodeEnum]].
 - `security` 스타터를 넣은 뒤로는 새 공개 API마다 `SecurityConfig`에 `permitAll`을 추가해야 한다(#22가 regions·categories·travel-styles, #25가 contents). **새 API가 401이면 제일 먼저 `SecurityConfig`**.
 
 ## 워크플로 운영에서 배운 점

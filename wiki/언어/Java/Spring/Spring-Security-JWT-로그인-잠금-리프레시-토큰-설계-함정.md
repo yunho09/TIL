@@ -97,6 +97,8 @@ Spring Boot 4.1 / Security 7.1 / jjwt 0.13 기반 인증을 구현하고 별도 
 ### JWT 기초 (학습 정리)
 - JWT는 서버가 서명해 내주는 출입증: `헤더.내용.서명` 세 부분(Base64URL 인코딩일 뿐 암호화 아님). 내용 예 `{"sub":"7","iat":…,"exp":…}`, 서명 = `HMAC-SHA256(헤더+"."+내용, 서버 비밀키)`. 내용을 바꾸면 서명이 안 맞아 거절된다. 요청마다 DB를 안 봐도 누구인지 아는 게 장점.
 - `parseSignedClaims`가 형식(`MalformedJwtException`)·허용 알고리즘(`JwtException`)·서명(`SignatureException`)·만료(`ExpiredJwtException`)를 한 번에 검사. 헤더의 `alg`는 보내는 쪽이 적을 수 있으므로 허용 목록을 HS256으로 제한해 `none` 같은 토큰을 막는다. `sub`가 숫자가 아니면 형식이 깨진 토큰으로 취급.
+- **서명은 보여도 secret은 안 나온다(2026-11-30)**: 토큰의 세 번째 조각이 서명 값이라 누구나 보지만, 이는 비밀키로 계산한 **결과값**일 뿐 키가 아니고 HMAC은 되돌릴 수 없다. 남의 계정을 노려 `sub`를 바꾸거나 `exp`를 늘리면 서명을 새로 만들어야 하는데 키가 없어 401. 단 **secret이 길고 랜덤**해야 하고(짧은 값은 하나씩 대입해 찾을 수 있음, 이 코드는 32바이트 미만이면 기동 실패) 깃·로그·채팅으로 새지 않아야 한다. 유출되면 누구든 아무 `sub`의 토큰을 만들 수 있다.
+- **jjwt는 외부 서비스가 아니라 라이브러리**: `Jwts.builder()…compact()`는 우리 서버 안의 메서드 호출이라 네트워크 통신이 없다(구글 OAuth의 서버 간 HTTP 요청과 다름). 토큰은 로그인·가입·구글 로그인/연결·`/reissue` 처리 중에 **만들고**, 그 밖의 API에서는 **확인만** 한다(`parseUserId`). 자바의 다른 선택지는 Auth0 `java-jwt`, Nimbus JOSE+JWT.
 - **약점**: 한 번 발급한 JWT는 서버가 아무것도 저장하지 않아 만료 전 취소 불가 → 수명을 30분으로 짧게 하고, 대신 취소 가능한 리프레시 토큰(랜덤, DB 해시, 14일, 재발급에만 사용)을 둔다.
 - 요청 인증 흐름: `Authorization: Bearer …` → `JwtAuthenticationFilter`가 검증해 `SecurityContext`에 회원 ID를 기록(실패하면 "만료/위조" 이유만 요청 속성에 남기고 **어느 쪽이든 다음으로 넘김**) → `SecurityConfig` 규칙이 로그인 필요 여부 판단 → 필요한데 기록이 없으면 `EntryPoint`가 401 → 컨트롤러는 `@AuthenticationPrincipal Long userId`.
 - `SecurityConfig`의 `requestMatchers`는 **위에서부터 처음 맞는 규칙**이 적용된다 → `/api/auth/logout`은 `authenticated()`로 먼저 두고 그 아래 `/api/auth/**`를 `permitAll()`로 둬야 로그아웃만 로그인을 요구한다(순서를 뒤집으면 permitAll이 먼저 걸려 로그인 없이도 통과할 것 — Claude 보충, 세션에서 실행해 보지는 않음). `/error`를 `permitAll`로 열어 두지 않으면 컨트롤러 예외 뒤 ERROR 디스패치가 막혀 원래 에러 대신 401이 나간다.

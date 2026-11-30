@@ -18,6 +18,7 @@ jkymhs.service (Spring Boot, 전용 리눅스 계정 jkymhs, 메모리 최대 1G
    └─ Redis 8.0  127.0.0.1:6379
 ```
 - apt로 Java 21·git·MySQL·Redis 설치, 서버 시간대 Asia/Seoul. **DB 비밀번호·JWT 키는 서버에서 랜덤 생성해 환경변수 파일에 직접 기록**(`openssl rand`), 채팅·대화 기록에 값이 남지 않게 했다.
+- 환경변수 파일 권한은 `root:jkymhs 640`(2026-11-30 정정 설명): root와 서버 실행 계정만 읽는다. 앱이 값을 읽어야 해서 실행 계정에 읽기 권한을 준 것이며 "root만 읽기"가 아니다.
 - 파일 위치: 환경변수 `/etc/jkymhs/jkymhs.env`, 실행 jar `/opt/jkymhs/app.jar`, 소스 `/opt/jkymhs/src`, 유닛 `/etc/systemd/system/jkymhs.service`. 부팅 시 자동 시작, 죽으면 5초 뒤 재시작.
 - **서버에서 직접 빌드**: scp가 막혀 PC에서 만든 jar를 올릴 수 없고, 레포가 public이라 서버가 `git clone` 가능. `bootJar`가 만든 jar 하나에 코드·라이브러리·내장 Tomcat이 다 들어 있어 Java만 있으면 `java -jar`로 돈다. 빌드 약 1분·메모리 약 1GB(4GB에선 충분).
 - 메일(`MAIL_*`)이 비어 있으면 이메일 인증 메일이 안 나가고, 회원가입은 이메일 인증 토큰이 필수라 **메일 설정 전까지 아무도 가입 못 한다**(로그인·재발급·로그아웃 API는 동작). 외부 접속 가능 여부는 서버 안에서 로그인 API를 불러 우리 앱의 401 응답이 오는지, 테이블(`users` 등)이 자동 생성됐는지로 검증.
