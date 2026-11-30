@@ -1,6 +1,6 @@
 ---
 tags: [JKYMHS, 배포, xquare, systemd, Spring, Cloudflare, 프록시]
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 # 생 컨테이너 직접 배포 — systemd·자동 배포·프록시 뒤 실제 IP
 
@@ -108,6 +108,7 @@ jkymhs.service (Spring Boot, 전용 리눅스 계정 jkymhs, 메모리 최대 1G
 
 ## 상충하는 정보
 - 위 "AI 서버는 DB 접근이 필요 없다"(PR #30 기준)와 달리, 2026-11-26에는 AI용 스키마 `jkymhs_ai`를 따로 두는 방향을 논의했다(미생성). 그러면 AI 서버가 다른 인스턴스에 있는 방안은 DB를 쓸 수 없다. 상세는 [[AI-스키마-분리와-view-데이터-계약]].
+- (뒤이은 논의) 다른 인스턴스의 AI 서버도 115의 MySQL을 내부망에 열고 view 전용 읽기 계정을 주면 메인 데이터를 읽을 수 있다(제안, 미확정). 위 "DB를 쓸 수 없다"는 MySQL을 `127.0.0.1`로만 두는 경우에 한한다.
 
 ## 출처
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/JKYMHS-Backend/develop-2)
