@@ -2626,3 +2626,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[Next-Turborepo-npm-workspaces-모노레포-세팅]] — standalone의 `next start` 경고, 테스트 계정 없이 로그인 화면 렌더 확인
 - 갱신: index.md — 프로젝트 페이지 요약 보강
 - 비고: 새 페이지 없음. 앞선 캡처에 반영된 내용(백엔드 반영분, 등급 전환, Docker, 404 상태 코드, worktree 함정, #126 1차 리뷰)은 제외. 코드와 PR은 직접 열지 않았고 세션 기록 기준.
+
+## 2026-12-01 23:27 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/spurdog)
+- 갱신: [[QA-전-전체-점검-결과와-데이터-입력-차단-요인-2026-12-01]] — 입력 제약 추가, 대응 이슈·입력 순서, OPN-173 로컬 수정
+- 갱신: [[Linear-도입과-GitHub-org-연동-Linear-Code-앱]] — 부분 작업 PR 머지로 이슈 닫힘, AI 이슈 생성 규칙 상충
+- 갱신: index.md — 위 두 페이지 요약
+- 비고: 새 페이지 없음. 소개서·회의 자료·점검 결과 본문은 이전 캡처에 반영되어 제외. 태스크 분배표·디스코드 공지·선생님 문의문·진행 멘트는 일회성이라 제외. 코드·Linear는 재확인하지 않고 캡처 기준.

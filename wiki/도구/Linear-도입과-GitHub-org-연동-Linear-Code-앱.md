@@ -1,6 +1,6 @@
 ---
 tags: [linear, github, 이슈관리, 워크플로]
-updated: 2026-11-23
+updated: 2026-12-01
 ---
 
 # Linear 도입과 GitHub org 연동 (Linear Code 앱)
@@ -77,6 +77,15 @@ GitHub Issues 중심이던 팀에 Linear를 도입할 때의 개념 대응, 워�
 - **교훈**: **열린 PR이 붙은 Linear 이슈는 중복·취소로 바꾸기 전에 확인**한다. 브랜치 이름이 옛 이슈 번호면 이슈를 정리하기 전에 PR의 연결 대상부터 본다.
 - **중복이 생기는 경로**: Linear에 이미 이슈(OPN-79)가 있는데 같은 작업용 GitHub 이슈(#60)를 따로 만들면 동기화로 Linear 이슈가 하나 더 생긴다. GitHub 이슈를 만들 거면 Linear 쪽 기존 이슈를 만들기 전에 정하거나, 만들지 않고 `Closes OPN-번호`를 쓴다.
 
+## 일부만 끝난 이슈가 PR 머지로 닫힘 (2026-12-01 추가)
+- 프론트 배포 이슈 OPN-93이 **Docker 이미지 빌드 PR이 머지되면서 완료**로 닫혀 있었다. 실제 배포는 남아 있어 새 이슈(OPN-176)를 만들었다.
+- (Claude 보충) 한 이슈의 일부만 하는 PR은 `Closes` 대신 `Part of OPN-번호`를 쓰고, 브랜치 이름의 자동 연결도 확인한다.
+- 같은 날 백엔드 PR이 머지된 이슈 7건은 Todo로 남아 있어 수동으로 완료 처리했다. 상태 정리 때는 양쪽 방향의 어긋남을 모두 본다.
+
+## 상충하는 정보
+- **AI의 이슈 생성**: 10/29 기록은 "이슈는 사람이 만들고 AI는 만들지 않는다"(사용자 지시)였다. 2026-12-01에는 사용자가 새로 나온 일을 모두 Linear에 추가해 달라고 요청해 AI가 21건을 만들었다. 상시 규칙이 바뀐 것인지는 확인되지 않았으므로, **명시적으로 요청받았을 때만** 만든다.
+- 이렇게 Linear에서 만든 21건은 GitHub에 없다. 팀원이 같은 일의 GitHub 이슈를 만들면 중복이 생기므로 PR 제목·브랜치에 `OPN-번호`를 넣는다.
+
 ## 관련
 - [[GitHub-closing-keyword-기본브랜치-PR-자동닫힘과-코드오너-룰셋]] — GitHub 쪽 닫기 키워드 동작
 - [[xquare-openapi-frontend/프로젝트-현황]] — 이 도입이 적용된 프로젝트
@@ -85,3 +94,4 @@ GitHub Issues 중심이던 팀에 Linear를 도입할 때의 개념 대응, 워�
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend, 2026-10-28, 2026-10-29, 2026-11-11)
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend/.claude/worktrees/sync-task-progress-f36bef, 2026-11-12)
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend, 2026-11-23)
+- Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/spurdog, 2026-12-01)
