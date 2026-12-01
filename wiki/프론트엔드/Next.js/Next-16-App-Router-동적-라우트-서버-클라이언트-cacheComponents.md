@@ -1,6 +1,6 @@
 ---
 tags: [nextjs, app-router, cacheComponents, suspense, emotion, 서버컴포넌트]
-updated: 2026-11-11
+updated: 2026-12-01
 ---
 
 # Next.js 16 App Router: 동적 라우트·서버/클라이언트 컴포넌트·cacheComponents
@@ -54,5 +54,24 @@ Next.js를 처음 쓰는 사람이 공지 상세 페이지(`/notice/[id]`)를 �
 - 본문 줄바꿈은 `white-space: pre-wrap`, 한글 단어 보존은 `word-break: keep-all`.
 - 피그마의 gap 박스·divider 레이어는 CSS의 `margin`/`padding`/`border`로 옮긴다(의미 없는 태그를 늘리지 않음).
 
+## 8. 없는 주소가 200으로 보일 때 (2026-12-01 재확인)
+- 6번과 같은 동작: `/nope`, `/meal/nope`를 처음 열면 200, 다시 열면 404. 첫 응답에도 `noindex`가 붙고 화면은 '찾을 수 없음'이라 검색엔진에는 올라가지 않는다. Next 문서에 의도된 동작으로 적혀 있다(세션 확인).
+- `dynamicParams = false`는 빌드 실패, 주소 확인을 앞쪽으로 옮겨도 결과가 같았다. 처음부터 404가 필요하면 `proxy.ts`에서 주소를 거른다(적용·검증은 안 함).
+- 요청마다 결과가 달라지므로 **새 주소로 첫 요청과 반복 요청을 나눠** 잰다.
+
+## 9. 폼 안에 둔 `<dialog>`에서 Enter가 바깥 폼을 제출한다
+- 모달을 portal 없이 폼 안에 그리면 모달의 input은 DOM상 그 폼의 자식이다. Enter를 누르면 **브라우저 암시적 제출**로 바깥 폼이 제출된다.
+- 리뷰에서 코드로 확인한 증상: 프로젝트 이름을 치고 Enter → 프로젝트는 안 만들어지고 신청 완료 화면으로 이동.
+- 해결: input `onKeyDown`에서 Enter이면 `preventDefault()` 후 생성 함수 호출, **한글 IME 조합 중(`e.nativeEvent.isComposing`)은 제외**. 또는 `createPortal`로 `document.body`에 옮기고 자체 `<form>`을 둔다. 폼 중첩은 하지 않는다.
+- 같이 나온 함정
+  - 두 화면이 공유하는 모달의 문구를 한 화면에 맞춰 바꾸면 다른 화면에서 틀린 말이 된다 → `context` prop으로 나눔.
+  - `<label htmlFor>`가 `<span>`을 가리키면 연결되지 않는다 → 고정값은 `readOnly` input으로.
+  - 모달을 연 메뉴 항목이 이미 사라졌으면 닫을 때 포커스가 `<body>`로 간다 → 트리거 ref에 `focus()`(리뷰 제안).
+
+## 10. 루트 레이아웃에서 쿼리 값을 읽을 때
+- 루트 레이아웃의 사이드바가 `window.location`의 쿼리를 `useEffect`로 읽으면 첫 렌더에는 값이 없어 기본 항목이 잠깐 강조된다 → 읽기 전에는 아무것도 강조하지 않는다.
+- effect 의존성이 `[pathname]`뿐이면 **쿼리만 바뀌는 이동**에는 다시 읽지 않는다. 대안은 `useSearchParams`를 쓰는 작은 자식을 `Suspense`로 감싸는 것.
+
 ## 출처
+- Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend, 2026-10-22, 2026-11-01)

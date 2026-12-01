@@ -67,6 +67,15 @@ worktree의 `node_modules`를 원래 저장소로 향하는 심볼릭 링크로 
 - 별개로 `next-env.d.ts`는 gitignore라 새 worktree에 없어, 빌드 전 `tsc`가 `logo.svg` import를 못 찾는다.
 - **해결**: worktree마다 패키지를 새로 설치한 뒤 `npx turbo run lint build --filter=<앱>` → 통과.
 
+## 모노레포 앱 두 개의 Docker 이미지 (PR #123, 2026-12-01)
+- **루트 Dockerfile 하나 + `--build-arg APP=user|admin`**. 단계는 deps → build → runner, 설치 캐시를 두 앱이 공유. 빌드는 `npm run build -w $APP`.
+- 워크스페이스가 3개뿐이라 `turbo prune`은 쓰지 않았다(`npm ci`로 충분).
+- 각 `next.config.ts`에 `output: "standalone"` + `outputFileTracingRoot`. 시작 명령은 `exec node apps/$APP/server.js`.
+- 베이스 `node:24-alpine`(`packages/api`의 `engines >=22.18`), non-root 실행, `PORT=3000`·`HOSTNAME=0.0.0.0`.
+- `public/` 폴더가 없는 앱은 COPY가 실패하지 않게 빌드 단계에서 빈 폴더를 만든다.
+- `NEXT_PUBLIC_*`는 번들에 박히므로 **빌드 인자**로 받고, 값이 바뀌면 이미지를 다시 빌드한다. 런타임 env는 필요 없었다.
+- 결과(세션 보고): 이미지 약 310MB(압축 78~79MB), 두 앱 `/`·`/login` 200.
+
 ## 도구 역할 요약
 - **npm workspaces**(바탕): 루트 `package.json`의 `"workspaces": ["apps/*", "packages/*"]` 한 줄. 루트에서 `npm install` 1회로 공용 `node_modules`, 사내 패키지를 npm 게시 없이 `import { Button } from "@xquare/ui"`처럼 사용.
 - **Turborepo**(그 위): 여러 앱에 명령 일괄 실행(`--filter`로 선택), 결과 캐시(6초 → 8ms), 순서 보장. `dependsOn: ["^build"]`의 `^`는 "내가 쓰는 패키지들 먼저".
@@ -78,3 +87,4 @@ worktree의 `node_modules`를 원래 저장소로 향하는 심볼릭 링크로 
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend/node_modules/next/dist/docs)
 - Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend/.worktrees/supervisor)
+- Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
