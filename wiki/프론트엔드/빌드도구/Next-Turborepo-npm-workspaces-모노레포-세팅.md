@@ -75,6 +75,11 @@ worktree의 `node_modules`를 원래 저장소로 향하는 심볼릭 링크로 
 - `public/` 폴더가 없는 앱은 COPY가 실패하지 않게 빌드 단계에서 빈 폴더를 만든다.
 - `NEXT_PUBLIC_*`는 번들에 박히므로 **빌드 인자**로 받고, 값이 바뀌면 이미지를 다시 빌드한다. 런타임 env는 필요 없었다.
 - 결과(세션 보고): 이미지 약 310MB(압축 78~79MB), 두 앱 `/`·`/login` 200.
+- **로컬 `next start` 경고**: `output: "standalone"`을 넣으면 `next start`는 지원하지 않는다고 경고한다. 로컬에서 확인할 때는 `.next/static`을 standalone 폴더에 복사하고 `node .next/standalone/apps/user/server.js`로 띄웠다.
+
+## 로그인이 필요한 화면을 테스트 계정 없이 렌더 확인 (2026-12-01, 세션 보고)
+- `--headless --dump-dom`은 비로그인이면 `/login`으로 보내져 렌더 도중 쿼리 값이 사라져 믿을 수 없었다.
+- headless Chrome을 디버깅 포트로 조종해 **가짜 토큰**을 브라우저에 넣고, **백엔드로 가는 요청은 localhost로 돌려** 가짜 토큰이 실서버에 닿지 않게 했다. 화면 렌더 확인용이며 API 동작 검증은 아니다.
 
 ## 도구 역할 요약
 - **npm workspaces**(바탕): 루트 `package.json`의 `"workspaces": ["apps/*", "packages/*"]` 한 줄. 루트에서 `npm install` 1회로 공용 `node_modules`, 사내 패키지를 npm 게시 없이 `import { Button } from "@xquare/ui"`처럼 사용.

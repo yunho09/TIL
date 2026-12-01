@@ -70,9 +70,13 @@ Next.js를 처음 쓰는 사람이 공지 상세 페이지(`/notice/[id]`)를 �
 
 - **`showModal()` 모달 뒤의 에러 문구는 안 보인다**(코드 리뷰 지적, 실행 확인 안 함): 모달은 top layer라 페이지의 `<p role="alert">`가 가려진다. 모달에서 시작한 요청의 실패 사유는 모달 안에 보여 준다. 인증→신청처럼 두 단계를 한 핸들러에 묶으면 뒤 단계 실패가 "인증 실패"로 보이므로 에러를 나눈다.
 
+- **요청 중 Esc**: 버튼을 비활성화해도 네이티브 `<dialog>`는 Esc로 닫힌다. 요청은 그대로 진행되고 결과·에러를 못 본다 → `onCancel`에서 저장·처리 중이면 `preventDefault()`(리뷰 지적 후 수정, 브라우저 실행 확인 기록은 없음).
+
 ## 10. 루트 레이아웃에서 쿼리 값을 읽을 때
 - 루트 레이아웃의 사이드바가 `window.location`의 쿼리를 `useEffect`로 읽으면 첫 렌더에는 값이 없어 기본 항목이 잠깐 강조된다 → 읽기 전에는 아무것도 강조하지 않는다.
 - effect 의존성이 `[pathname]`뿐이면 **쿼리만 바뀌는 이동**에는 다시 읽지 않는다. 대안은 `useSearchParams`를 쓰는 작은 자식을 `Suspense`로 감싸는 것.
+
+- **숫자 쿼리 함정**: `Number(searchParams.get("projectId"))`는 파라미터가 없으면 `Number(null)`이라 **0**이 된다. 프로젝트를 고르기 전에도 제출됐다 → `Number.isInteger(v) && v > 0`일 때만 받는다. 같은 값을 읽는 다른 페이지도 함께 고친다.
 
 ## 출처
 - Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
