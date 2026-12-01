@@ -60,7 +60,13 @@ Figma 시안의 이미지를 코드에 그대로 박아 넣을 때(하드코딩 
 - 지운 프레임은 File → Show version history에서 되살릴 수 있다.
 - 사례: [[신입-개발자-이력서-구성-원칙과-시안-수정-결정-2026-12]]
 
+## `use_figma`로 프레임을 복제·수정할 때 (2026-12-01 추가)
+- `characters`를 통째로 바꾸면 **일부만 굵던 라벨의 굵기가 문장 전체로 번질 수 있다** → `setRangeFontName`·`setRangeFills`로 라벨 구간을 다시 지정한다.
+- 값이 두 줄로 꺾이면 `textAutoResize = 'WIDTH_AND_HEIGHT'`로 바꾸거나 문구를 줄인다.
+- 새로 만든 벡터에는 **검은 테두리가 기본값**으로 붙는다 → 채움만 쓸 도형은 stroke를 지운다.
+
 ## 출처
+- Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend/.claude/worktrees/portfolio-writing-plan-646c53)
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2, /data/project/xquare-openapi-frontend)
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead, 2026-12-01)
 - Claude Code 세션 자동 캡처 (/home/yunho/.config/Claude/scratch-workspaces/68eef3b8-da94-4db5-b563-9565e29705a3/4cebf249-3d72-4a77-a55b-e742194ef06a/scratch-2026-11-30-37e071) — 2026-11-30~12-01 세션
