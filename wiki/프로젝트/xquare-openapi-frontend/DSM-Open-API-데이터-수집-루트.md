@@ -1,6 +1,6 @@
 ---
 tags: [xquare, 나이스, 데이터수집, 개인정보]
-updated: 2026-11-11
+updated: 2026-12-01
 ---
 
 # DSM Open API 데이터 수집 루트
@@ -72,6 +72,10 @@ DSM Open API(급식·일정·교직원·자습감독·동아리·학생)에 들�
 - **시간표 출처**: 위 "미정과 추천"은 나이스 `hisTimetable`, 팀 정리는 **컴시간 API**. Figma 일정 화면도 나이스를 빼고 컴시간 시간표 표로 바뀌어 admin 일정 화면에 반영했다(→ 컴시간이 현재 방향).
 - **학사 일정 출처**: "학사 일정 출처 결정" 절은 나이스 동기화(`NEIS`/`SCHOOL` 출처 구분)였지만, Figma 일정 화면에서 나이스 부분(출처 선택·열·배지·`나이스에서 불러오기` 버튼)이 사라졌고 팀 정리는 "학사일정 파일로 넣기". 화면에는 학교 입력 일정만 남았다. 학사 일정을 받는 방식이 확정되면 디자인 쪽에 버튼·출처 표시를 되살릴지 물어야 한다. 위 절의 "admin 일정 화면(Figma 반영)" 설명은 이 변경 이전 상태다.
 
+## 나이스 동기화 구현 확인과 변경안 (2026-12-01)
+- 백엔드에 **나이스 급식·학사 일정·시간표 동기화가 구현**돼 있다는 세션 보고. `NEIS_API_KEY`가 없으면 급식·학사 일정 동기화를 건너뛴다.
+- 이에 맞춰 위 팀 정리(컴시간·학사일정 파일 등)를 바꾸는 안을 회의용으로 만들었다. **채택 여부는 미확인**. → [[API-접근-단계-조정안과-데이터-수집-변경안-2026-12-01]]
+
 ## 관련
 - [[xquare-openapi-frontend/프로젝트-현황]]
 
@@ -79,3 +83,4 @@ DSM Open API(급식·일정·교직원·자습감독·동아리·학생)에 들�
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend, 2026-10-28)
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend, 2026-11-11)
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend/.claude/worktrees/team-task-allocation-7a0111, 2026-11-11)
+- Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/spurdog, 2026-12-01)
