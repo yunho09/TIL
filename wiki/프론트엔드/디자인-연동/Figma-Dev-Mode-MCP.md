@@ -51,6 +51,16 @@ Figma 시안의 이미지를 코드에 그대로 박아 넣을 때(하드코딩 
 - 색만 바꾸려 해도 걸려, 한 곳은 사용자에게 알리고 글꼴을 옆 항목과 같은 것으로 바꿔 처리했다. 못 바꾼 곳은 레이어 이름을 적어 사람이 직접 고치도록 넘긴다.
 - 사례: [[활용신청-동선-빈틈과-이용-등급-규칙-정정-2026-12-01]]
 
+## `use_figma`로 문서(이력서)를 그릴 때 함정 (2026-12-01 추가)
+- **g·j·p 아래가 잘림**: 줄 간격이 좁은데 글자를 감싼 프레임이 넘치는 부분을 잘라내면(clip content) 디센더가 잘린다. 프레임의 자르기를 끄고 줄 간격을 넓힌다.
+- **Noto Serif KR 한글이 스크린샷에 제대로 안 나온다** → Noto Sans KR로 통일했다. 이 환경에는 Pretendard도 없었다.
+- **높이 고정 빈 상자(spacer)** 는 큰 여백이나 넘침을 만든다(자소서 1쪽 아래 352px가 빔). 남는 공간만큼만 늘어나게 하거나 `primaryAxisAlignItems = SPACE_BETWEEN`을 쓴다.
+- 이미 부모-자식 관계인 노드를 거꾸로 붙이면 `parenting cycle` 오류가 나고 호출 전체가 되돌려진다.
+- **사진 넣기**: `upload_assets`로 받은 `submitUrl`에 이미지를 POST해 기존 사각형을 채운다. 원본 사진이 `.hwpx` 문서 안에만 있으면 압축 내부 `BinData/`에서 꺼낼 수 있다.
+- 지운 프레임은 File → Show version history에서 되살릴 수 있다.
+- 사례: [[신입-개발자-이력서-구성-원칙과-시안-수정-결정-2026-12]]
+
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2, /data/project/xquare-openapi-frontend)
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead, 2026-12-01)
+- Claude Code 세션 자동 캡처 (/home/yunho/.config/Claude/scratch-workspaces/68eef3b8-da94-4db5-b563-9565e29705a3/4cebf249-3d72-4a77-a55b-e742194ef06a/scratch-2026-11-30-37e071) — 2026-11-30~12-01 세션
