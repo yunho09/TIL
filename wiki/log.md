@@ -2586,3 +2586,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[공모전-출품-현황과-발표일-정리-2026-11-20]] — K-AWARDS 금상 부문·상 이름
 - 갱신: index.md — 2건 요약 보강
 - 비고: 새 페이지 없음. 내용은 세션 보고 기준이며 Figma·PDF·가이드 원문을 다시 열지 않음. 가이드 지적은 최종 반영 여부가 확인되지 않아 제안으로 기록. 스킬 안내문·진행 멘트는 제외.
+
+## 2026-12-01 21:40 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend/.claude/worktrees/portfolio-open-api-section-45fad5)
+- 갱신: [[xquare-openapi-frontend/프로젝트-현황]] — 포폴 6~8쪽 갱신 내용, 성과 카드 근거, 이슈 재배치, 제출 전 확인 항목
+- 갱신: index.md — 1건 요약 보강
+- 비고: 새 페이지 없음. 내용은 세션 보고 기준이며 Figma·레포를 다시 확인하지 않음. 스킬 안내문·진행 멘트·배치 미세 조정은 제외.
