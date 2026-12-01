@@ -14,6 +14,7 @@ MySQL Connector/J는 기본 설정에서 `batchUpdate`로 묶은 문장을 **서
 ## 주의점
 - **반환값이 바뀐다**: 다시 쓴 upsert는 건별 영향 행 수 대신 `0` 또는 `SUCCESS_NO_INFO(-2)`가 온다. `batchUpdate` 반환값을 갱신 건수로 쓰는 코드가 있으면 깨지고, 신규/갱신 구분도 못 한다.
 - **영향 범위**: 같은 DataSource의 다른 `batchUpdate`도 함께 바뀐다. 켜기 전에 사용처의 반환값 사용 여부를 확인한다.
+- **UPDATE/DELETE는 방식이 다르다**: 여러 행짜리 한 문장으로 다시 쓰는 것은 INSERT/REPLACE뿐이다. UPDATE/DELETE는 `allowMultiQueries`처럼 여러 문장을 묶어 보내며, 공식 문서에 SQL 인젝션 경고가 있다(조사 에이전트의 문서 확인, 직접 측정 안 함). INSERT에서 잰 개선 폭을 UPDATE batch에 그대로 기대하지 말고 따로 잰다.
 - **조용한 폴백 가능성**: 드라이버 파서가 대상을 놓쳐 단건으로 보내던 버그가 있었다(VALUES 안의 괄호 [#109377](https://bugs.mysql.com/bug.php?id=109377), [#111203](https://bugs.mysql.com/bug.php?id=111203)). 행 별칭 `AS new`는 다시 쓸 때 문법 오류가 난 버그가 있었다([#99604](https://bugs.mysql.com/bug.php?id=99604), 수정 버전은 표기가 엇갈림).
   - Connector/J 9.7.0에서는 `AS new` + `COALESCE(...)` SQL이 정상으로 다시 써졌다(직접 측정).
 
@@ -41,6 +42,7 @@ MySQL Connector/J는 기본 설정에서 `batchUpdate`로 묶은 문장을 **서
 - "최초 insert"와 "전부 update(재적재)"를 따로 잰다. 최초 적재는 회차마다 `TRUNCATE`.
 - tmpfs나 durability 완화 설정은 fsync 비용이 사라져 운영과 달라진다. 쓰면 반드시 밝힌다.
 - 시간보다 **SQL 문장 수·왕복 수**가 매번 같아서 근거로 믿을 만하다.
+- 조회 쿼리를 `EXPLAIN ANALYZE`로 볼 때 `actual time`은 **loop 한 번당 평균(ms)**이다. 총 시간은 시간 × `loops`로 계산한다. `EXPLAIN ANALYZE`는 쿼리를 실제로 실행한다([MySQL 8.4 문서](https://dev.mysql.com/doc/refman/8.4/en/explain.html), [Percona](https://www.percona.com/blog/using-explain-analyze-in-mysql-8/)).
 - 환경(CPU·RAM, DB 버전·설정, 드라이버 버전, 데이터 건수, 반복 횟수)과 한계(로컬이라 네트워크 지연 없음, 단일 커넥션)를 함께 적는다.
 - SQL 수를 셀 때 Hibernate Statistics는 `JdbcTemplate` 쿼리를 못 센다(미검증). DataSource를 감싸는 도구나 서버 쪽 카운터를 쓴다.
 - 측정용 코드는 별도 브랜치에 두고 `@Tag("bench")`로 구분해 develop에 합치지 않는다.

@@ -2605,3 +2605,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[공모전-2026-11/공모전-출품-현황과-발표일-정리-2026-11-20]] — 작업 폴더 `공모전_제출1`의 실제 위치·링크·구조 추가
 - 갱신: index.md — 새 페이지 추가, 현황 페이지 요약 보강
 - 비고: VLC 설정 키 이름은 캡처에 없어 Claude 보충으로 표시(설정 파일 확인 명령은 권한 거부로 실행 안 됨). 대회 성과 목록은 기존 페이지에 있어 제외.
+
+## 2026-12-01 22:19 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend/.claude/worktrees/portfolio-writing-plan-646c53)
+- 갱신: [[JDBC-batchUpdate-rewriteBatchedStatements-동작-확인과-적재-측정-방법]] — UPDATE/DELETE의 rewrite 방식 차이, `EXPLAIN ANALYZE` 시간 읽는 법
+- 갱신: [[JKYMHS-Backend/성능-측정-기준선과-개선-후보]] — 인기 점수 배치(UPDATE) 개선 폭 주의
+- 갱신: index.md — JDBC 페이지 요약 보강
+- 비고: 새 페이지 없음. 같은 세션의 나머지 지식은 20:23 ingest에 반영돼 있어 제외(관련 페이지와 주제별로 대조). 추가분은 조사 에이전트의 문서 확인 보고 기준이며 링크를 다시 열지 않음.
