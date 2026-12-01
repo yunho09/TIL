@@ -1,6 +1,6 @@
 ---
 tags: [git, github, stacked-pr, claude-code]
-updated: 2026-11-03
+updated: 2026-12-01
 ---
 
 # Git 스택 PR 재정렬과 force-with-lease 안전 푸시
@@ -55,6 +55,14 @@ Claude Code의 auto 권한 모드는 `git push --force`류를 `[Git Destructive]
 - CodeRabbit은 base가 `develop`/`main`인 PR만 자동 리뷰하므로 쌓인 PR에서는 `@coderabbitai review` 댓글로 요청한다. 코멘트가 옛 코드에 달려 "Outdated" 처리가 안 된 채 열려 있을 수 있어, 이미 고쳤으면 "Resolve conversation" 후 머지.
 - 앞 이슈 리뷰로 공용 API(예: 로그인 잠금)가 바뀌면 뒤 브랜치를 새 앞 브랜치 위로 rebase하고 이미 올린 PR은 force push(리뷰 전이라 영향 작음). 후속 PR은 `git rebase --onto develop <옛 base 커밋> <브랜치>`로 develop 위에 옮긴다.
 
+## base가 이미 머지된 브랜치면 코드가 develop에 안 들어간다 (2026-12-01 추가, xquare-openapi-frontend)
+
+- 아래 PR(`feature/#81` → `develop`)이 머지된 **14초 뒤**에 위 PR이 `feature/#81`을 base로 머지됐다. GitHub에는 "Merged"로 보이지만 그 커밋은 `develop`에 없다.
+- **확인**: 머지된 PR의 base가 `develop`이 아니면 `git merge-base --is-ancestor <커밋> origin/develop`로 실제 반영 여부를 본다.
+- **복구**: 커밋이 남아 있는 브랜치를 `develop`으로 보내는 PR을 새로 올린다.
+- **그 위에 쌓인 PR**: 복구 PR을 **먼저 머지한 뒤** base를 `develop`으로 바꾼다. 순서가 바뀌면 아래 코드가 위 PR diff에 섞여 함께 머지된다. 저장소 권한이 있으면 남의 PR base도 바꿀 수 있다.
+
 ## 출처
+- Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead, 2026-12-01)
 - Claude Code 세션 자동 캡처 (/data/project/JKYMHS-Backend) — [[JKYMHS-Backend/인증-API-구현과-PR-리뷰-결정사항]]
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2) — [[프로젝트/JOBIS-FE-V2/프로젝트-현황]] (#146 스택 11개 브랜치, 코드 리뷰로 스택 어긋남 4곳 발견·재정렬)
