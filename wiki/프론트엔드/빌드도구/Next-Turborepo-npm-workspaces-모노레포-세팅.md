@@ -1,6 +1,6 @@
 ---
 tags: [nextjs, turborepo, monorepo, npm-workspaces, emotion]
-updated: 2026-10-29
+updated: 2026-12-01
 ---
 
 # Next.js 16 + Turborepo + npm workspaces 모노레포 세팅
@@ -60,6 +60,13 @@ turbo.json, package-lock.json (루트에 하나만)
 - **빌드 outputs에 `.next/dev` 혼입**: Next 16은 개발 서버 캐시를 `.next/dev`에 두므로 `outputs`에 `"!.next/dev/**"`도 제외.
 - **`PORT=4555 npm run dev`가 무시됨**: Turbo는 `turbo.json`에 선언하지 않은 환경변수를 걸러낸다 → dev·start 작업에 `passThroughEnv: ["PORT"]`. 직접 실행해 무시되는 것을 확인한 뒤 고쳤다.
 
+## git worktree에서 `node_modules`를 링크로 공유할 때의 함정 (2026-12-01)
+worktree의 `node_modules`를 원래 저장소로 향하는 심볼릭 링크로 두면 코드와 무관한 실패가 난다.
+- 기본 `next build`(Turbopack)가 "Could not find the Next.js package" 등으로 멈춘다. `--webpack`은 컴파일된다.
+- workspace 패키지(`@xquare/api`)가 **원래 저장소의 옛 `packages/api`** 로 해석돼, worktree에는 정의된 메서드(`resetPassword`)가 없다는 타입 오류가 난다.
+- 별개로 `next-env.d.ts`는 gitignore라 새 worktree에 없어, 빌드 전 `tsc`가 `logo.svg` import를 못 찾는다.
+- **해결**: worktree마다 패키지를 새로 설치한 뒤 `npx turbo run lint build --filter=<앱>` → 통과.
+
 ## 도구 역할 요약
 - **npm workspaces**(바탕): 루트 `package.json`의 `"workspaces": ["apps/*", "packages/*"]` 한 줄. 루트에서 `npm install` 1회로 공용 `node_modules`, 사내 패키지를 npm 게시 없이 `import { Button } from "@xquare/ui"`처럼 사용.
 - **Turborepo**(그 위): 여러 앱에 명령 일괄 실행(`--filter`로 선택), 결과 캐시(6초 → 8ms), 순서 보장. `dependsOn: ["^build"]`의 `^`는 "내가 쓰는 패키지들 먼저".
@@ -70,3 +77,4 @@ turbo.json, package-lock.json (루트에 하나만)
 
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend/node_modules/next/dist/docs)
+- Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend/.worktrees/supervisor)
