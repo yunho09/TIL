@@ -2698,3 +2698,11 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[Bium/최종-보고서-코드-대조-불일치-목록-2026-12-02]]
 - 갱신: index.md — 새 페이지 추가
 - 비고: 디스코드 메시지 분할·초안 작성 제안 등 일회성 내용 제외. 숫자는 세션 보고 기준(재확인 안 함).
+
+## 2026-12-02 18:45 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/JKYMHS-Backend/develop-2-2)
+- 생성: [[JKYMHS-Backend/공통-기반-PR16과-콘텐츠-TourAPI-PR18-구조]], [[Spring-공통-기반-예외-문구-ExecutorFactory-Clock]]
+- 갱신: [[커서-기반-페이지네이션]] — Jackson Integer/Long 캐스팅 500 원인, 디코딩 실패 경로, 서비스 흐름 추가
+- 갱신: [[Spring-enum-FE값-매핑-CodeEnum]] — 변환기 trim·빈 값 null·탐색 순서 이유 추가
+- 갱신: index.md — 새 페이지 2개 추가, 기존 2개 요약 보강
+- 비고: 다음 읽을 PR 안내·"더 볼까요" 같은 대화는 제외. 내용은 세션 설명 기준(코드 재확인 안 함).

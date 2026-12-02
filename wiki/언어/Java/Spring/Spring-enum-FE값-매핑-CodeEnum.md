@@ -30,6 +30,9 @@ public enum Companion implements CodeEnum {
 - `@JsonValue`는 **JSON에만** 적용된다 → 쿼리 파라미터(`?companion=kids`)용 변환기를 따로 만들어야 한다.
 - `CodeEnumConverterFactory implements ConverterFactory<String, CodeEnum>`: 먼저 `code()` 일치를 찾고, 없으면 `name()`을 대소문자 무시로 비교, 둘 다 없으면 `IllegalArgumentException`(→ 400).
 - 등록: `WebMvcConfigurer.addFormatters`에서 `registry.addConverterFactory(...)`.
+- 변환 세부: 앞뒤 공백은 `trim`(` FRIENDS `→`FRIENDS`로 ②에서 매칭), **빈 값은 null**(필수 여부는 `@NotNull`이 판단), `dog`처럼 둘 다 실패하면 400.
+- JSON 쪽은 모르는 값이면 `HttpMessageNotReadableException` → 400.
+- **`ConverterFactory<String, CodeEnum>`로 만든 이유**: 스프링은 변환기를 "enum 자기 타입 → 구현한 인터페이스 → `Enum`" 순서로 찾는다. 그래서 이 변환기는 `CodeEnum` 구현 enum에만 적용되고 다른 enum은 기본 변환기가 처리한다.
 
 ## 이점
 - FE 표기를 바꿔도 `KIDS("kids")`의 괄호 안만 고치면 되고, DB에는 이름이 저장돼 있어 데이터를 건드릴 필요가 없다.
