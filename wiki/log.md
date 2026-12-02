@@ -2706,3 +2706,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[Spring-enum-FE값-매핑-CodeEnum]] — 변환기 trim·빈 값 null·탐색 순서 이유 추가
 - 갱신: index.md — 새 페이지 2개 추가, 기존 2개 요약 보강
 - 비고: 다음 읽을 PR 안내·"더 볼까요" 같은 대화는 제외. 내용은 세션 설명 기준(코드 재확인 안 함).
+
+## 2026-12-02 18:47 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend/.claude/worktrees/portfolio-open-api-section-45fad5)
+- 생성: [[PM-포트폴리오-회고-작성-패턴-2026-12]]
+- 갱신: [[xquare-openapi-frontend/프로젝트-현황]] — 포폴 6~8쪽 PM 중심 재구성(성과 카드 4개, 이슈 01~04 재배치, 맡은 일 보강, 등급명 정정, 12/1 디스코드 확인 사항)
+- 갱신: index.md — 새 페이지 추가, 프로젝트-현황 요약 보강
+- 비고: Figma 조작·스크린샷 캡처 절차 등 일회성 작업은 제외. 12/1 갱신과 겹치는 내용(6쪽 사진 카드 등)은 중복 기록하지 않음. 수치는 세션 보고 기준(재확인 안 함).
