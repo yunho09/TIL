@@ -64,5 +64,11 @@ Max 플랜인데도 한도가 부족해 최근 7일(11/25~12/2) 대화 기록 55
 5. 끝난 Desktop 세션은 보관, 다시 열어 한마디만 해도 전체 재읽기.
 6. 스크린샷 대신 텍스트, 필요하면 잘라서.
 
+## 규칙·설정이 `/clear`로 적용되는 범위 (2026-12-02)
+- **`/clear`만으로 적용**(시작 때마다 파일을 다시 읽음): CLAUDE.md 규칙, 메모리 목록, 훅, 커밋·PR 서명 끄기 설정.
+- **완전히 껐다 켜야 적용**(프로그램 시작 때 한 번만 읽음): `CLAUDE_CODE_SUBAGENT_MODEL`(일꾼 기본 모델), `CLAUDE_CODE_AUTO_COMPACT_WINDOW`(자동 요약 기준), 기본 모델 — `/clear`는 쓰던 모델을 그대로 이어 쓴다. 터미널은 `/exit` 후 `claude` 재실행, Desktop은 새 대화.
+- 모델 위임 규칙 보강: 확실히 쉬운 일은 Sonnet이 직접, 확실히 어려운 일은 묻지 않고 Opus 일꾼에게, **애매하면 시작 전에 "Opus한테 맡길까요?"를 물음**(선택지: Opus로 / Sonnet이 직접).
+
 ## 출처
 - Claude Code 세션 자동 캡처 (/home/yunho/.config/Claude)
+- Claude Code 세션 자동 캡처 (/home/yunho/.claude) — 2026-12-02
