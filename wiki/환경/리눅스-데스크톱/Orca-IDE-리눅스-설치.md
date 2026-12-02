@@ -6,7 +6,7 @@ tags:
   - linux
   - fuse
   - 설치
-updated: 2026-09-05
+updated: 2026-12-02
 ---
 
 # Orca IDE 리눅스 설치
@@ -69,6 +69,15 @@ which -a orca      # /usr/bin/orca 만 나와야 정상 (화면낭독기)
 - **인앱 자동 업데이트가 동작하지 않는다.** 실행 로그에 `[autoUpdater] APPIMAGE env is not defined, current application is not an AppImage`가 찍힌다. AppImage 런타임이 설정하는 `APPIMAGE` 환경변수가 없어서 업데이터가 갱신 대상 파일을 못 찾는다. 새 버전은 직접 받아 같은 절차로 덮어써야 한다.
 - **Wayland 경고** — Electron 앱이라 실행 시 `'--ozone-platform=wayland' is not compatible with Vulkan` 및 vaapi 오류가 뜬다. 실행 자체는 정상이지만, 창이 튀거나 워크스페이스가 끌려가면 `.desktop`의 `Exec=`에 `--ozone-platform=x11`을 붙인다. (Claude Desktop에서 겪은 것과 같은 계열의 문제)
 - `.desktop`의 `Exec`에는 `--no-sandbox`가 기본으로 들어간다(공식 AppImage 내장 desktop 파일이 그렇게 되어 있음).
+
+## 사이드바 회색 항목 정리 (2026-12-02)
+
+오래 안 쓴 워크스페이스는 사이드바에서 회색으로 보인다. 정리 방법은 대상에 따라 다르다.
+
+- **워크스페이스(worktree) 삭제** — 로컬 변경 없음, push 완료(원격에 없는 커밋 0)인 것만 지운다. 브랜치와 PR은 남으므로 필요하면 워크스페이스를 다시 열 수 있다. 삭제 후 Orca 목록과 디스크 폴더 양쪽에서 사라졌는지 확인한다.
+- **저장소 원래 폴더(예: `develop` 체크아웃)** — 워크스페이스 삭제로는 못 지운다. 사이드바에서 안 보이게 **저장소를 숨겨야** 한다. 폴더와 파일은 그대로이고 `orca-ide repo unhide`로 되돌린다.
+- **주의**: 숨긴 저장소도 CLI 목록(`orca-ide` 저장소 목록)에는 계속 나온다. 명령 성공만으로는 부족하고 실제 사이드바에서 사라졌는지 눈으로 확인해야 한다.
+- **지우기 전 점검 기준**: 커밋 안 된 파일(→ 필요하면 `git stash`로 보존 후 삭제), push 안 된 커밋, PR 유무, 최근 활동(다른 세션이나 실행 중인 에이전트가 쓰는 중일 수 있음). 해당되면 건드리지 않는다.
 
 ## 검증
 
