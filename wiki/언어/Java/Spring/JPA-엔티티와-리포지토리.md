@@ -4,7 +4,7 @@ tags:
   - jpa
   - entity
   - repository
-updated: 2026-11-11
+updated: 2026-12-04
 ---
 
 # JPA 엔티티와 리포지토리
@@ -12,6 +12,8 @@ updated: 2026-11-11
 > JPA = "자바 객체 ↔ DB 테이블 변환" **표준 규격**. 구현체는 Hibernate.
 > 어노테이션 패키지가 `org.springframework...`가 아니라 `jakarta.persistence`인 이유.
 > [[빈과-DI|DI]]가 스프링 없이도 성립하는 설계이듯, JPA도 스프링과 별개의 표준이다.
+
+아래 층(Hibernate·JDBC·커넥션 풀)은 [[JPA-Hibernate-JDBC-계층과-커넥션-풀]] 참고.
 
 ## 엔티티 — 테이블과 자바 세계를 잇는 공식 대표
 

@@ -1,6 +1,6 @@
 ---
 tags: [react, state, 렌더링, 면접]
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # React 상태와 리렌더링 — set 함수와 불변성
@@ -21,6 +21,24 @@ const [count, setCount] = useState(0)  // React가 기억
 animals.push('호랑이'); setAnimals(animals)  // ❌ 같은 배열 → "안 바뀜"
 setAnimals([...animals, '호랑이'])           // ✅ 새 배열
 ```
+
+## setState에서 화면까지 (2026-12-04)
+
+```
+setState()          ← 내가 쓰는 코드
+  ↓
+React 렌더          → 컴포넌트 함수를 다시 실행해 새 Virtual DOM 생성
+  ↓
+재조정              → 이전 것과 비교해 바뀐 부분 찾기
+  ↓
+커밋                → 바뀐 부분만 실제 DOM에 반영
+  ↓
+브라우저 렌더링      → 레이아웃 → 페인트 → 합성
+```
+
+- 깊게 파는 세 질문: **왜 있지**(없으면 뭐가 불편한가) / **밑에서 뭘 하지**(한 층 아래) / **언제 문제 되지**(느려짐·버그). [[JPA-Hibernate-JDBC-계층과-커넥션-풀]]처럼 층을 내려가는 방식
+- `setCount(count + 1)`을 연달아 두 번 불러도 1만 오른다. (Claude 보충) 두 호출이 같은 렌더의 `count`를 읽기 때문이며, `setCount(c => c + 1)`로 쓰면 2가 오른다
+- 처음 파는 순서 제안: `setState` 흐름 → 브라우저 렌더링 → 이벤트 루프
 
 ## ToyVillage에서 쓴 곳
 
@@ -73,3 +91,4 @@ setAnimals([...animals, '호랑이'])           // ✅ 새 배열
 ## 출처
 
 - Claude Code 세션 자동 캡처 (2026-11-26) — 세션의 설명을 정리한 것으로, 공식 문서 대조는 따로 하지 않았다
+- Claude Code 세션 자동 캡처 (/home/yunho/.config/Claude/scratch-workspaces/68eef3b8-da94-4db5-b563-9565e29705a3/4cebf249-3d72-4a77-a55b-e742194ef06a/scratch-2026-11-24-b83c0d) — `setState` 흐름과 세 질문 (2026-12-04)

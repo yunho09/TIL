@@ -95,6 +95,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[Spring-enum-FE값-매핑-CodeEnum]] — FE `"kids"`·자바 `KIDS`·DB 이름을 enum 하나로 잇기: `@JsonValue`(JSON), `ConverterFactory`(쿼리 파라미터), `@Enumerated(STRING)`(DB), **(2026-12-02)** trim·빈 값 null·변환기 탐색 순서 (2026-11-30)
 - [[Spring-공통-기반-예외-문구-ExecutorFactory-Clock]] — 같은 에러 code에 상황별 message 싣기, 쿼리 파라미터 타입 변환 실패(`isBindingFailure`) 한국어 문구, 도메인별 스레드 풀 팩토리에서 `initialize()`를 안 부르는 이유(풀 이중 생성)·테스트 SyncTaskExecutor, `Clock`(Asia/Seoul)·MutableClock, 도메인 간 이벤트 (2026-12-02)
 - [[JPA-엔티티와-리포지토리]] — @Entity 규칙(빈 생성자, Long id, setter 대신 update()), JpaRepository가 빈 인터페이스로 동작하는 원리와 쿼리 메서드. **(2026-11-11 추가)** 이름 규칙으로 안 되는 `@Query`(JPQL)·`@Lock`(for update, 동시 재발급 경합)·`@Modifying(clearAutomatically)`(1차 캐시 stale)
+- [[JPA-Hibernate-JDBC-계층과-커넥션-풀]] — Spring Data JPA→JPA→Hibernate→JDBC→드라이버 계층, `save()`의 영속성 컨텍스트·flush 흐름, 커넥션 풀(HikariCP)과 긴 트랜잭션의 풀 고갈, 면접 문장 (2026-12-04)
 - [[MySQL-연동]] — datasource 설정, ddl-auto 선택지, Docker MySQL 컨테이너 명령어 모음
 - [[JPA-Auditing-동작-원리와-EnableJpaAuditing-분리-이유]] — 리스너의 `handler`가 처음 `null`이라 `@EnableJpaAuditing`이 없으면 에러 없이 NULL 저장, `@Import(JpaAuditingRegistrar)` 구조·옵션 4개(`modifyOnCreate`로 가입 직후 두 시각 동일), 메인 클래스에 붙이면 `@WebMvcTest`가 `JPA metamodel must not be empty`로 깨지는 것을 Boot 4.1.1에서 실험 확인, `updatable=false`가 전체 컬럼 UPDATE에서 `createdAt` null 덮어쓰기를 막는 이유, `@RequiredArgsConstructor`·enum 생성자 (2026-11-11)
 - [[Redis-장애-503-타임아웃-실측과-WebMvcTest-테스트-함정]] — Redis 꺼짐/멈춤 두 예외→503, `timeout: 2s` 유무 실측(멈춤 시 2.0초 vs 60.0초)과 타임아웃이 명령을 취소하지 않는다는 점, `@WebMvcTest`가 중첩 `TestController`를 스캔 제외해 404가 나는 함정(`@Import`), `Accept: application/xml`이 예외를 밖으로 터뜨리던 CodeRabbit 지적, `.coderabbit.yaml` 설정과 GitHub App 설치는 별도 (2026-11-11)
@@ -116,7 +117,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[requestAnimationFrame-래치-가드-버그]] — rAF 스로틀 가드를 미리 busy로 두고 콜백이 안 오면(백그라운드 탭 로드 등) 영원히 잠겨 이후 이벤트가 전부 무시되는 패턴, `visibilitychange`/`pageshow` 복구 + 워치독 타이머 해결
 - [[React-Router-useBlocker-데이터라우터-필요]] — 작성 중 이탈 방지는 앱 내부 이동은 `useBlocker`, 탭 닫기·새로고침은 `useBeforeUnload`로 나눠 막고, `useBlocker`는 data router(`createBrowserRouter`)에서만 동작해 JSX `<Routes>`면 라우트 정의 전환이 선행돼야 한다는 것
 - [[React-useEffect-useLayoutEffect-폼제출-타이밍-버그]] — 첨부 제거 직후 바로 저장하면 옛 목록이 전송되는 버그의 원인은 파생 상태 동기화가 페인트 이후 비동기 실행되는 `useEffect`였기 때문, 페인트 전 동기 실행되는 `useLayoutEffect`로 교체해 해결, 빠른 연속 입력-제출 폼에서 파생 상태 동기화에 `useEffect`를 쓰면 레이스 컨디션이 생길 수 있다는 일반 패턴
-- [[React-상태와-리렌더링-set함수와-불변성]] — 지역 변수는 렌더마다 초기화되고 `useState` 값은 React가 보관, set 호출이 리렌더 예약·`Object.is` 비교라 객체·배열은 새로 만들기, 면접 문장·꼬리 질문(Fiber·훅 순서·같은 값 set)·오해 정리, React 심화 공부 15단계 (2026-11-26)
+- [[React-상태와-리렌더링-set함수와-불변성]] — 지역 변수는 렌더마다 초기화되고 `useState` 값은 React가 보관, set 호출이 리렌더 예약·`Object.is` 비교라 객체·배열은 새로 만들기, 면접 문장·꼬리 질문(Fiber·훅 순서·같은 값 set)·오해 정리, React 심화 공부 15단계 (2026-11-26), **(2026-12-04)** setState→렌더→재조정→커밋→브라우저 흐름과 깊게 파는 세 질문
 - [[Zustand-내부-동작-클로저-구독자-useSyncExternalStore]] — 상태를 모듈 클로저 변수+구독자 Set에 두고 `useSyncExternalStore`+selector로 연결하는 원리(축약 코드), Provider가 필요 없는 이유, Context와 차이, 면접 문장 (2026-11-26)
 
 ### 프론트엔드/CSS
@@ -355,6 +356,9 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 ### 커리어/팀빌딩
 - [[후배-모집-커피챗-진행표와-판단-신호]] — ToyVillage FE 후배 30분 커피챗: 섹션별 시간·질문, 좋은/걸리는 신호와 꼬리 질문, 우리가 말할 것 (2026-11-26)
 
+### 커리어/면접
+- [[겨울인턴-면접-질문-DB-노션-구성]] — 질문 하나=한 행 노션 DB(숙련도·꼬리질문 관계·30초 답변 템플릿), 인성 제외·DB 질문은 백엔드로 합친 결정, 62문항 현황과 남은 수동 작업 (2026-12-04)
+
 ### 도구
 - [[claude.ai-대화기록-크롬-확장으로-읽기]] — 로그인된 크롬에서 claude.ai 내부 API(chat_conversations 등)로 대화 목록·본문 읽기, JS 출력 1,500자 한도를 `<pre>`+get_page_text로 우회, 탭 사용 순서 (2026-11-20)
 - [[SSH-글자-입력-끊김-왕복-지연과-mosh]] — SSH 글자 입력 끊김은 키마다 서버 왕복(RTT)을 기다리기 때문(30ms 이하 무감, 50~100ms·들쭉날쭉이면 끊김, 한글 조합은 무관), mosh(서버 설치·UDP 필요)·VS Code Remote-SSH·붙여넣기로 줄이는 법 (2026-11-12)
@@ -395,6 +399,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[Git-GUI-GitKraken-유료범위와-리눅스-무료-대안]] — GitKraken 무료는 공개·로컬 레포만(프라이빗은 Pro), 유료 잠금 우회는 크랙이라 비추천, 프라이빗 접근은 일반 git 인증이라 직접 만들 수도 있음, 리눅스 무료 대안(Gitnuro·Sublime Merge·GitButler·gitg·WebStorm)과 GitHub Desktop 공식 리눅스 미지원, Git GUI 직접 제작 시 범위 축소 순서·차별점, Tauri(Rust·WebKitGTK) vs Electron 비교 (2026-10-21)
 - [[curl-API-호출-예시-쉘-인용-규칙]] — API 문서 curl 예시에서 URL은 큰따옴표(`&` 백그라운드 해석 방지)·JSON 본문은 작은따옴표(`!` 히스토리 확장 방지)로 감싸는 이유, `-d`면 POST 자동이라 `-X POST` 생략 가능, 줄 끝 `\`는 bash/zsh 전용, 임시 에코 서버로 문법은 검증해도 서버 동작은 별개 (2026-10-21)
 - [[Notion-MCP-마크다운-작성-규칙과-긴-페이지-분할-업로드]] — Notion MCP로 긴 문서를 올릴 때의 이스케이프 문자·토글 문법, 닫는 `**` 뒤 한글이 붙으면 굵게가 안 닫히는 함정, 약 12k자 섹션 단위 분할 업로드와 끝부분 대조, 검증 에이전트로 인용·수치 교차확인 (2026-10-21)
+- [[Notion-보드-칸-순서와-인라인-DB-함정]] — 보드 칸 순서는 옵션 순서와 별도 저장이라 직접 끌어야 함, 개수순 정렬 없음, 인라인 전환·템플릿 기본값 지정 불가·선택지 병합 순서 (2026-12-04)
 - [[Claude-in-Chrome-웹한글-양식-입력과-디스코드-읽기전용-검색]] — 웹한글 양식은 아래 칸부터 채우고 Backspace 연타 대신 드래그+Delete, 홈에서 문서 열기, 디스코드는 검색창 포커스 확인 후 Enter·"보낸 이" 필터·약 4.5초 간격 페이징으로 읽기 전용 수집, 웹한글 편집 요령(칸 Ctrl+A·찾아 바꾸기·굵게는 도구 모음·Ctrl+Backspace 행 삭제 주의·참고 문서 탭 열면 연결 끊김) 추가, 키 사이 1초 대기·찾아 바꾸기는 문단 나누기 불가·동시 편집 탭 많으면 읽기 전용·셀 단위로 나눔 설정·디스코드 채널 DOM 추출 요령 보강 (2026-11-10), 전체 덮어쓰기·표 밖 입력·서식 어긋남 주의, hwpx 다운로드 시 동명 파일 `(1)` 구분 (2026-11-26), 휠·F5 주의·ClipboardEvent 텍스트 붙여넣기·단축키 (2026-11-28), 표 열 추가는 셀 나누기·그림 삽입과 크기·벌어진 줄은 끼인 공백·머리말 여백 변경 시 배치 붕괴·PDF가 이전 저장본일 수 있음·동시 편집 문서는 전체 재확인 (2026-12-04)
 - [[Claude-Code-Chrome-확장-미연결-시-노션-앱-프로필-복사-우회]] — chrome 도구가 세션에 없을 때 `/chrome`·`claude --chrome`로 연결, 노션 커넥터는 다른 워크스페이스 게스트 페이지가 404, 로그인된 프로필을 복사해 별도 크롬으로 여는 우회와 복사본 삭제, 모호한 "수정해줘"로 팀 문서를 넓게 고치지 말고 본인 몫만 다룰 것 (2026-11-22)
 - [[Claude-Code-학습용-Learning-출력스타일과-설명-스킬]] — Learning 출력 스타일은 한 세션에만 켜고 끌 수 있음(`★ Insight`·`TODO(human)`), 코드 설명용 OMC 스킬(`teach`·`how`·`why`·`bro`), 외부 학습 플러그인 후보(미설치)와 훅 충돌 주의 (2026-11-26)
