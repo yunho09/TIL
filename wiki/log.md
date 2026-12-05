@@ -2963,3 +2963,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[GitHub-closing-keyword-기본브랜치-PR-자동닫힘과-코드오너-룰셋]] — bypass 대상이 없던 `Protect Main`에 Repository admin(PR 머지 한정)을 추가하고 PR #179를 머지한 사례 추가
 - 갱신: index.md — 해당 페이지 요약에 내용 추가
 - 비고: 새 페이지 없음. Workers 배포 결과는 미확인. 홈 워크트리를 develop으로 바꾼 작업은 일회성이라 제외
+
+## 2026-12-05 14:45 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2)
+- 갱신: [[Orca-IDE-리눅스-설치]] — 워크트리가 삭제되지 않는 원인별 대응(메인 워크트리, 추적 안 되는 파일, 사용 중 프로세스, 잠긴 워크트리) 절 추가
+- 갱신: index.md — 해당 페이지 요약에 내용 추가
+- 비고: 새 페이지 없음. 세션에서 삭제·브랜치 명령은 실행하지 않음. PID·커밋 해시 등 일회성 정보는 제외

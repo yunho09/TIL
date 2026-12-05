@@ -6,7 +6,7 @@ tags:
   - linux
   - fuse
   - 설치
-updated: 2026-12-02
+updated: 2026-12-05
 ---
 
 # Orca IDE 리눅스 설치
@@ -79,6 +79,18 @@ which -a orca      # /usr/bin/orca 만 나와야 정상 (화면낭독기)
 - **주의**: 숨긴 저장소도 CLI 목록(`orca-ide` 저장소 목록)에는 계속 나온다. 명령 성공만으로는 부족하고 실제 사이드바에서 사라졌는지 눈으로 확인해야 한다.
 - **지우기 전 점검 기준**: 커밋 안 된 파일(→ 필요하면 `git stash`로 보존 후 삭제), push 안 된 커밋, PR 유무, 최근 활동(다른 세션이나 실행 중인 에이전트가 쓰는 중일 수 있음). 해당되면 건드리지 않는다.
 
+## 워크트리가 삭제되지 않을 때 (2026-12-02 세션)
+
+원인에 따라 대응이 다르다. 아래 명령들은 세션에서 **안내만 했고 실행하지 않았다**.
+
+- **저장소 원래 폴더(메인 워크트리)** — Orca에서 항목 옆에 🏠 집 아이콘이 있고 "워크트리 삭제"가 흐리게 비활성화된다. `.git`을 직접 가진 폴더라 지우면 저장소 전체가 사라지므로 git도 Orca도 막는다.
+  - 이 폴더에 남은 작업 브랜치만 끝내려면: 커밋이 `origin/develop`에 들어갔는지 확인한 뒤 `git switch --detach origin/develop` → `git branch -d '<브랜치>'`. `develop`은 다른 워크트리가 체크아웃 중이면 바로 옮길 수 없어 detach를 쓴다.
+  - 사이드바에서만 없애려면 "Orca에서 프로젝트 제거"(폴더는 디스크에 남음).
+- **추적 안 되는 파일이 남음** (예: `.claude/launch.json`) — `--force` 없는 `git worktree remove`는 거부된다. 파일을 확인한 뒤 `git worktree remove --force <경로>`.
+- **다른 프로세스가 폴더를 사용 중** — Claude Code 세션이나 셸이 그 안에서 돌고 있으면 먼저 닫는다. Claude Desktop 쪽에서 정리를 막을 가능성도 있다(미확인).
+- **잠긴 워크트리** — `~/orca/workspaces/.orca-preparing/<PID>-…`는 Orca가 생성 중에 `orca-create-preparation` 잠금을 건 것이다. `cannot remove a locked working tree`로 거부된다. 생성이 중간에 멈춰 남은 경우가 많다고 추정된다. 먼저 Orca에서 생성을 취소하거나 재시작하고, 그래도 남으면 `git worktree unlock <경로>` → `git worktree remove --force <경로>` → `git worktree prune`.
+- 참고: 같은 저장소가 `/data/project/…`와 `/work/code/project/…`처럼 다른 경로로 보여도 같은 폴더면 문제가 아니다.
+
 ## 수동 업데이트 사례: 1.4.273 → 1.4.286 (2026-12-02)
 
 - 자동 업데이트가 안 되므로 새 AppImage를 받아 **공식 체크섬과 대조**한 뒤 같은 압축 해제 절차로 덮어 설치했다. 실행 아이콘과 `orca-ide` 링크는 새 버전 폴더를 가리키게 바뀌고, 한글 엔터 대응 설정([[Orca-채팅-UI-엔터-두번-IBus-동기모드]])도 그대로 유지됐다.
@@ -93,5 +105,7 @@ which -a orca      # /usr/bin/orca 만 나와야 정상 (화면낭독기)
 ## 출처
 
 원본 파일 없음 — Claude Code 세션(`/home/yunho`, 2026-09-02~05)에서 직접 설치·검증하며 정리. 공식 문서는 <https://www.onorca.dev/docs>, 저장소는 <https://github.com/stablyai/orca>.
+
+"워크트리가 삭제되지 않을 때" 절: Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2).
 
 관련: [[위키-자동-캡처]]
