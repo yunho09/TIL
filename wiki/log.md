@@ -2926,3 +2926,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[GitHub-closing-keyword-기본브랜치-PR-자동닫힘과-코드오너-룰셋]] — 룰셋별 bypass 범위, 새 PR 화면의 우회 체크박스 문제, `gh pr merge --admin`, develop→main은 merge commit
 - 갱신: index.md — 해당 페이지 요약에 추가
 - 비고: 기존 화면 전환 후 체크박스 표시 여부와 PR #217 머지 여부는 세션에서 미확인
+
+## 2026-12-05 14:40 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE)
+- 갱신: [[GitHub-closing-keyword-기본브랜치-PR-자동닫힘과-코드오너-룰셋]] — 브랜치 보호 규칙의 `enforce_admins`와 admin bypass, JOBIS-FE `main`·`develop` 설정, force push 허용 주의
+- 갱신: index.md — 해당 페이지 요약에 추가
+- 비고: 설정은 세션 시점의 보고 기준. 마지막 "왜 막힘?"(스크린샷) 질문은 답변 전에 중단돼 제외

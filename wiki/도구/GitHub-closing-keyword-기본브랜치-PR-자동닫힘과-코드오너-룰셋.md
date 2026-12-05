@@ -1,5 +1,5 @@
 ---
-tags: [github, pull-request, ruleset, codeowners]
+tags: [github, pull-request, ruleset, codeowners, branch-protection]
 updated: 2026-12-05
 ---
 
@@ -37,6 +37,22 @@ updated: 2026-12-05
 - `develop`→`main`은 **merge commit**으로 합친다. squash·rebase는 두 브랜치 이력이 갈라진다.
 - 우회하면 코드오너 확인 없이 `main`에 반영되고 운영 배포로 이어질 수 있다.
 
+## 기존 브랜치 보호 규칙의 관리자 bypass (JOBIS-FE, 2026-12-04 세션)
+룰셋이 아닌 **브랜치 보호 규칙**은 "관리자에게도 규칙 적용"(`enforce_admins`)이 **꺼져 있으면** admin 계정이 조건을 못 채워도 머지할 수 있다. `Team-return/JOBIS-FE`(V2와 다른 저장소)는 별도 룰셋이 없고, 확인 당시 설정은 아래와 같았다.
+
+| 규칙 | `main` | `develop` |
+|---|---|---|
+| PR 필요 | O | O |
+| 필요한 승인 수 | **0** | 2 |
+| 리뷰 대화 resolve 필요 | O | O |
+| admin bypass | 가능 | 가능 |
+| force push | 허용 | 허용 |
+
+- 웹: "Merge without waiting for requirements to be met (bypass branch protections)" 체크 후 머지. CLI: `gh pr merge <번호> --admin`
+- `main`은 승인이 0개라 리뷰 대화만 전부 resolve되면 bypass 없이 머지된다.
+- 주의: admin은 PR 없이 `main`에 직접 push할 수 있고 force push도 열려 있어, 실수하면 히스토리가 덮일 수 있다.
+- `enforce_admins`를 CI 도입 때 고려하는 이야기는 [[PR-CI-설계-job-분리-e2e-샤딩-훅과-AI-토큰]].
+
 ## 같이 알아둘 것
 - PR 리뷰 반영·머지는 기본적으로 Assignee 담당. 마지막 푸시자 본인 승인은 `require_last_push_approval` 때문에 승인 수에 안 들어간다.
 - 보호된 `develop`은 직접 푸시가 거부(`Changes must be made through a pull request`)되므로 리뷰 반영 커밋은 별도 브랜치+PR로 올린다.
@@ -45,3 +61,4 @@ updated: 2026-12-05
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2) — [[JOBIS-FE-V2/프로젝트-현황]]
 - Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2) — PR #217 bypass 머지 안내
+- Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE) — 브랜치 보호 규칙의 admin bypass 확인
