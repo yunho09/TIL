@@ -361,6 +361,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[겨울인턴-면접-질문-DB-노션-구성]] — 질문 하나=한 행 노션 DB(숙련도·꼬리질문 관계·30초 답변 템플릿), 인성 제외·DB 질문은 백엔드로 합친 결정, 62문항 현황과 남은 수동 작업 (2026-12-04)
 
 ### 도구
+- [[bash-붙여넣기-흰배경-강조와-겹쳐-보이는-화면]] — 서버 셸 붙여넣기가 겹쳐 깨져 보인 건 출력 없는 변수 대입+재붙여넣기+readline 흰 배경 강조로 판단, `enable-active-region off`로 끄기 (스크린샷 근거, 해결 미확인, 2026-12-05)
 - [[claude.ai-대화기록-크롬-확장으로-읽기]] — 로그인된 크롬에서 claude.ai 내부 API(chat_conversations 등)로 대화 목록·본문 읽기, JS 출력 1,500자 한도를 `<pre>`+get_page_text로 우회, 탭 사용 순서 (2026-11-20)
 - [[SSH-글자-입력-끊김-왕복-지연과-mosh]] — SSH 글자 입력 끊김은 키마다 서버 왕복(RTT)을 기다리기 때문(30ms 이하 무감, 50~100ms·들쭉날쭉이면 끊김, 한글 조합은 무관), mosh(서버 설치·UDP 필요)·VS Code Remote-SSH·붙여넣기로 줄이는 법 (2026-11-12)
 - [[Fable-왕-모드와-OMC-키워드-오발동-정리]] — Fable 지휘자+일꾼 구성(`~/.claude/CLAUDE.md` 왕 규칙 + `CLAUDE_CODE_SUBAGENT_MODEL=opus`로 일꾼의 Fable 상속 방지), 세션이 스스로 모델을 못 바꿔 비Fable 세션엔 "Fable로 할까요?" 선택창 규칙, 로컬 Claude Code에서만 적용, ulw/ralph/autopilot/team 차이와 team만 슬래시, 한국어 질문에 키워드가 켜져 Stop 훅이 막는 문제와 `state_clear` 정리 규칙·`cancelomc`, 2D 사무실 시각화(`agent-office-on/off`) (2026-11-20)
