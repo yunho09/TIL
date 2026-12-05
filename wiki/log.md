@@ -2894,3 +2894,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[로그인-복귀-주소-검증-우회와-query-hash-유실]]
 - 갱신: index.md — 새 페이지 추가
 - 비고: 실제 작업 저장소는 xquare-openapi-frontend(PR #137). 스킬 안내문·저장소 확인 문답·브랜치 상태는 제외. 브라우저 확인과 재리뷰는 안 한 상태. 프론트엔드/API-인증 폴더는 8~10쪽 기준을 넘어 분할 후보.
+
+## 2026-12-05 14:36 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
+- 생성: [[xquare-openapi-frontend/XQUARE-컨테이너-docker-compose-프론트-배포-절차-2026-12-05]]
+- 갱신: [[xquare-openapi-frontend/운영-메일-500-원인과-프론트-배포-방식-후보-2026-12-01]] — 컨테이너 안 docker compose 방식 후속과 새 페이지 링크 추가
+- 갱신: index.md — 새 페이지 한 줄 요약 추가
+- 비고: compose.yaml은 문법만 확인, XQUARE 환경 미검증
