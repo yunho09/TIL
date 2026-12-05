@@ -1,6 +1,6 @@
 ---
 tags: [JKYMHS, 배포, xquare, systemd, Spring, Cloudflare, 프록시]
-updated: 2026-11-30
+updated: 2026-12-05
 ---
 # 생 컨테이너 직접 배포 — systemd·자동 배포·프록시 뒤 실제 IP
 
@@ -107,7 +107,36 @@ jkymhs.service (Spring Boot, 전용 리눅스 계정 jkymhs, 메모리 최대 1G
 - 접속 정보를 공유하면 팀원은 Spring 중지·삭제, `jkymhs.env`의 DB 비밀번호·JWT 키 열람, MySQL root로 회원 데이터 열람까지 가능하다.
 - 선택지: ① 믿는 팀원이면 **비밀번호를 새로 바꾼 뒤** root 정보 공유 ② xquare에 "root가 아닌 팀원용 SSH 접속을 추가할 수 있나" 문의(지원 여부 미확인) ③ 내가 대신 배포 ④ GitHub Actions 자동 배포(처음 설정 필요, 이후 서버 접속 불필요). 인스턴스 22번 포트 직접 접속은 내부망 주소로만 보여 막혀 있을 가능성이 크다(미확인).
 
+## 배포 서버에서 실제 AI 서버 연결 켜기와 확인 (2026-12-04)
+- 호출 코드는 백엔드에 이미 있다(`domain/recommendation/client/ai/`의 `HttpAiCourseClient`, `RestClient`). 요청·응답 형식은 코드 주석상 AI 담당에게 **제안한 초안**이라, AI 서버의 경로·필드 이름이 다르면 설정만으로는 안 붙는다.
+- **API 키만 넣어서는 호출되지 않는다.** `AI_PROVIDER`가 없으면 `mock`이다.
+  ```
+  AI_PROVIDER=http
+  AI_BASE_URL=http://AI서버:포트   # 끝의 / 없이, /v1/courses는 붙이지 않음
+  AI_API_KEY=키                    # 인증이 없으면 생략
+  ```
+- `AI_PROVIDER=http`인데 `AI_BASE_URL`이 비면 **서버가 아예 안 뜬다.** 주소를 모르면 `AI_PROVIDER`를 넣지 않는다.
+- 내 PC의 프로젝트 `.env`는 로컬 실행에만 적용되고 배포 서버로 전달되지 않는다. 배포 서버는 `/etc/jkymhs/jkymhs.env`를 고친 뒤 `systemctl restart jkymhs`(잠깐 끊김).
+- 확인 시점 배포 서버에는 세 줄이 모두 있었고, AI 서버 `http://10.0.1.34:8000`은 백엔드 서버에서 닿았다.
+
+### 단계별 진단 (배포 서버 안에서)
+1. **도달 여부**: `curl -m 5 -i http://10.0.1.34:8000/v1/courses`
+   - 키 없이 `401`이면 서버까지 닿은 정상 응답(`Bearer` 방식도 코드와 일치). `405`·`422`도 도달은 한 것, `404`는 경로 불일치 의심
+   - `Connection refused`·시간 초과는 AI 서버가 꺼졌거나 네트워크 차단
+2. **키 확인**(값을 화면에 안 찍고 파일에서 읽음)
+   ```sh
+   K=$(grep '^AI_API_KEY=' /etc/jkymhs/jkymhs.env | cut -d= -f2- | tr -d '"\r')
+   curl -m 5 -i -X POST -H "Authorization: Bearer $K" -H 'Content-Type: application/json' -d '{}' http://10.0.1.34:8000/v1/courses
+   ```
+   - `422`·`400`이면 키는 통과(빈 요청이라 거절), `401`·`403`이면 키 불일치
+3. **재시작 반영**: `systemctl show jkymhs -p ActiveEnterTimestamp`가 `stat -c %y /etc/jkymhs/jkymhs.env`보다 이르면 아직 미반영
+4. **실제 추천**: 한 번 요청한 뒤 `journalctl -u jkymhs --since '10 min ago' | grep -E 'AI|추천'`. 호출이 실패해도 기본 코스가 나오므로 **화면에 코스가 보여도 성공이 아니다.** 상태 `DONE`이면 AI 응답, `FALLBACK`이면 호출·검증 실패
+
+- 2~4단계 결과는 기록에 없다(**키 일치·재시작 반영·실제 추천 성공은 미확인**).
+- 긴 명령 붙여넣기가 계속 깨지면, PC에 점검 스크립트를 만들어 `ssh -T jkymhs < 스크립트.sh`로 표준 입력에 흘려보내는 방법을 제안했다(이 서버에서 동작하는지 미확인). `ssh jkymhs "명령"`은 실행되지 않고 접속만 됐다.
+
 ## 상충하는 정보
+- 위 "AI는 mock 모드"(2026-11-18)·"AI 서버 위치 미정"은 이후 바뀌었다: 2026-12-04에는 배포 서버가 `AI_PROVIDER=http`로 설정돼 있고 AI 서버는 별도 내부 IP(`10.0.1.34:8000`)에 있다. [[AI-스키마-분리와-view-데이터-계약]]의 "`127.0.0.1:8000`(예정) 호출"과도 다르다.
 - 위 "AI 서버는 DB 접근이 필요 없다"(PR #30 기준)와 달리, 2026-11-26에는 AI용 스키마 `jkymhs_ai`를 따로 두는 방향을 논의했다(미생성). 그러면 AI 서버가 다른 인스턴스에 있는 방안은 DB를 쓸 수 없다. 상세는 [[AI-스키마-분리와-view-데이터-계약]].
 - (뒤이은 논의) 다른 인스턴스의 AI 서버도 115의 MySQL을 내부망에 열고 view 전용 읽기 계정을 주면 메인 데이터를 읽을 수 있다(제안, 미확정). 위 "DB를 쓸 수 없다"는 MySQL을 `127.0.0.1`로만 두는 경우에 한한다.
 

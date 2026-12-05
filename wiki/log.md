@@ -2901,3 +2901,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[xquare-openapi-frontend/운영-메일-500-원인과-프론트-배포-방식-후보-2026-12-01]] — 컨테이너 안 docker compose 방식 후속과 새 페이지 링크 추가
 - 갱신: index.md — 새 페이지 한 줄 요약 추가
 - 비고: compose.yaml은 문법만 확인, XQUARE 환경 미검증
+
+## 2026-12-05 14:37 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend)
+- 갱신: [[JKYMHS-Backend/생-컨테이너-직접-배포-systemd-자동배포-프록시-IP]] — 배포 서버의 AI 서버 연결 설정(`AI_PROVIDER`·`AI_BASE_URL`·`AI_API_KEY`)과 단계별 진단, 상충하는 정보(mock·127.0.0.1 → 내부 IP) 추가
+- 갱신: index.md — 해당 페이지 요약에 2026-12-04 내용 추가
+- 비고: 스킬 안내문·파일 여는 법 문답은 제외. AI 서버 도달(401)까지만 확인, 키 일치·재시작 반영·실제 추천은 미확인. 붙여넣기 `[200~` 해결책은 이 세션에서 검증되지 않아 넣지 않음
