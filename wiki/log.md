@@ -2862,3 +2862,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[JPA-엔티티와-리포지토리]] — 새 계층 페이지 링크
 - 갱신: index.md(새 섹션 커리어/면접), CLAUDE.md 폴더 표(커리어/면접 추가)
 - 비고: 모델 변경·진행 보고는 제외. 노션 상태는 세션 보고 기준(재확인 안 함).
+
+## 2026-12-05 14:27 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend/.worktrees/opn-189/apps/user/src/app)
+- 생성: [[xquare-openapi-frontend/Overview·API테스트·활용신청-QA와-Overview-개편안-2026-12-05]]
+- 갱신: [[xquare-openapi-frontend/활용신청-동선-빈틈과-이용-등급-규칙-정정-2026-12-01]] — 관련 링크 추가
+- 갱신: index.md — 새 페이지 추가
+- 비고: 브라우저 자동화·brainstorming 스킬 안내문과 진행 보고는 제외. 공개 API 신청 문구 상충은 새 페이지에 기록. QA 결과는 세션 보고 기준(재확인 안 함). 프로젝트/xquare-openapi-frontend 폴더가 12쪽이라 다음 린트 때 분할 후보.
