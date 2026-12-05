@@ -2950,3 +2950,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 원본: Claude Code 세션 자동 캡처 (/work/code/project/bium-be)
 - 갱신: [[Bium/최종-보고서-코드-대조-불일치-목록-2026-12-02]] — 백엔드 코드까지 읽은 제안서 대조 추가(영수증 수량·유통기한 출처, 피버타임 계산 위치, 레시피 탄단지, 냉장고 삭제 문장 위치와 API 확인)
 - 비고: 새 페이지 없음, index 요약 갱신. 원 세션은 테스트·앱 실행 없이 코드만 읽음. Gemini→Claude·사진 서버 저장은 기존 내용과 겹쳐 추가하지 않음
+
+## 2026-12-05 14:44 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE)
+- 생성: [[Next-정적-export-Cloudflare-배포-JOBIS-company]]
+- 갱신: [[Cloudflare-Workers-Builds-모노레포-앱별-Worker]] — 기업 앱 Worker/Pages 이름에 대한 상충하는 정보 추가
+- 갱신: index.md — 새 페이지 한 줄 요약 추가
+- 비고: Cloudflare 업로드와 커밋은 세션에서 하지 않음. 대시보드 계정 ID·URL과 브라우저 자동화 안내문은 제외

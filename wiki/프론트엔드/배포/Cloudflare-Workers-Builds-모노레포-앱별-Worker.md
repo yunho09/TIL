@@ -68,6 +68,10 @@ Nx 모노레포(앱 3개)를 Cloudflare Workers Builds에 연결하면 기본 �
 - 판별: GitHub에는 빌드 번호만 보이고 로그가 없어 Cloudflare 대시보드(로그인 필요)에서 로그를 봐야 한다. 스테이징과 같은 조건(`--sourcemap hidden`, 가짜 토큰 Sentry 업로드)으로 로컬 빌드해 재현되지 않으면(exit 0) 빌드 단계 문제가 아니라고 좁힐 수 있다.
 - 환경이 여러 개인데 `--env`를 안 줬다는 wrangler WARNING은 이 실패와 무관.
 
+## 상충하는 정보
+- 위 "운영/스테이징 Worker 분리"는 운영 Worker를 `student-v2`/`admin-v2`/`company-v2`로 적었다.
+- 2026-12-02 캡처 세션의 대시보드 확인에서는 Workers가 `student-v2`, `admin-v2`, `company-stag-v1`이었고, 기업 쪽은 Pages 프로젝트 `company-v1`이 있었다. `company-v2`는 언급되지 않았다(목록 전체를 확인했는지는 불명). → [[Next-정적-export-Cloudflare-배포-JOBIS-company]]
+
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2) — [[JOBIS-FE-V2/프로젝트-현황]]
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/ToyVillage-Admin-FE/develop-2) — [[프로젝트/ToyVillage-Admin-FE/프로젝트-현황]]
