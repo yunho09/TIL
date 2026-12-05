@@ -2932,3 +2932,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[GitHub-closing-keyword-기본브랜치-PR-자동닫힘과-코드오너-룰셋]] — 브랜치 보호 규칙의 `enforce_admins`와 admin bypass, JOBIS-FE `main`·`develop` 설정, force push 허용 주의
 - 갱신: index.md — 해당 페이지 요약에 추가
 - 비고: 설정은 세션 시점의 보고 기준. 마지막 "왜 막힘?"(스크린샷) 질문은 답변 전에 중단돼 제외
+
+## 2026-12-05 14:41 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend)
+- 갱신: [[JKYMHS-Backend/프로젝트-현황]] — 11/24 정책 PR #37 상태, 보류한 스펙, 대중교통 경로 점수 결정과 구현 주의점 추가
+- 갱신: index.md — 해당 페이지 요약에 2026-12-04 내용 추가
+- 비고: 팀원에게 보낼 메시지 초안과 다른 세션용이던 마지막 발화는 제외. PR #37 머지 여부는 미확인
