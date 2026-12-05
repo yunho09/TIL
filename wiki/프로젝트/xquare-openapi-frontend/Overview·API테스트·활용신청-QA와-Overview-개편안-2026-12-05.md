@@ -69,6 +69,7 @@ user 앱의 Overview, API 테스트, 활용신청 첫 진입을 화면으로 QA�
 - 로그인 상태의 화면, 활용신청 입력 검증과 로그인 후 흐름은 보지 못했다.
 
 ## 관련
+- [[xquare-openapi-frontend/API-상세-12개-추가-OPN-184-PR-136-2026-12-04]]
 - [[xquare-openapi-frontend/활용신청-동선-빈틈과-이용-등급-규칙-정정-2026-12-01]]
 - [[xquare-openapi-frontend/QA-전-전체-점검-결과와-데이터-입력-차단-요인-2026-12-01]]
 - [[xquare-openapi-frontend/프로젝트-현황]]

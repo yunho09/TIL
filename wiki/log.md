@@ -2907,3 +2907,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[JKYMHS-Backend/생-컨테이너-직접-배포-systemd-자동배포-프록시-IP]] — 배포 서버의 AI 서버 연결 설정(`AI_PROVIDER`·`AI_BASE_URL`·`AI_API_KEY`)과 단계별 진단, 상충하는 정보(mock·127.0.0.1 → 내부 IP) 추가
 - 갱신: index.md — 해당 페이지 요약에 2026-12-04 내용 추가
 - 비고: 스킬 안내문·파일 여는 법 문답은 제외. AI 서버 도달(401)까지만 확인, 키 일치·재시작 반영·실제 추천은 미확인. 붙여넣기 `[200~` 해결책은 이 세션에서 검증되지 않아 넣지 않음
+
+## 2026-12-05 14:38 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
+- 생성: [[xquare-openapi-frontend/API-상세-12개-추가-OPN-184-PR-136-2026-12-04]]
+- 갱신: [[xquare-openapi-frontend/Overview·API테스트·활용신청-QA와-Overview-개편안-2026-12-05]] — 관련 링크 추가
+- 갱신: index.md — 새 페이지 한 줄 요약 추가
+- 비고: 이슈 초안·진행 보고·로컬 서버 끄기는 제외. 프로젝트/xquare-openapi-frontend 폴더는 분할 후보.
