@@ -1,6 +1,6 @@
 ---
 tags: [github, pull-request, ruleset, codeowners]
-updated: 2026-10-01
+updated: 2026-12-05
 ---
 
 # GitHub: closing keyword 자동 닫힘과 코드오너 룰셋 함정
@@ -28,6 +28,15 @@ updated: 2026-10-01
 - 급할 때 선택지: 오너 승인 받기 / 관리자 bypass 머지 / 코드오너 옵션 **잠깐 끄고 머지한 직후 즉시 복구**(백업 → 한 필드만 변경 → 머지 → 복구 순서로 진행해 원래 설정과 동일하게 복원).
 - 필수 상태 체크가 없는 룰셋이면 실패한 체크(유령 Workers Builds 등)는 머지를 막지 않고 `UNSTABLE`로만 표시된다.
 
+## 관리자 bypass 머지 (JOBIS-FE-V2 PR #217, 2026-12 세션)
+- bypass 권한은 **룰셋마다 따로** 있다. 이 저장소의 admin은 `Protect Develop`은 항상, `Protect Main`은 **PR을 통해서만** 우회할 수 있었다. 이미 권한이 있으면 "bypass 등록"을 위해 설정을 바꿀 필요가 없다.
+- 막힌 이유: 충돌 없음·체크 전부 성공·리뷰 스레드 없음이어도, 승인자 둘이 모두 코드오너가 아니라서 `REVIEW_REQUIRED`/`BLOCKED`였다.
+- 기존 PR 화면: 맨 아래 머지 박스에서 **"Merge without waiting for requirements to be met (bypass rules)"** 체크 후 머지(문구는 조금 다를 수 있음).
+- **새 PR 화면(Preview)**에서는 상단 "Merge pull request"가 회색이고 우회 체크박스가 보이지 않았다 → 오른쪽 위 `Preview ▾`로 기존 화면 전환을 안내. 전환 후 체크박스가 나타나는지, 새 화면의 `▾` 메뉴에 bypass 항목이 있는지는 **미확인**.
+- CLI 대안: `gh pr merge <번호> --repo <owner>/<repo> --merge --admin`
+- `develop`→`main`은 **merge commit**으로 합친다. squash·rebase는 두 브랜치 이력이 갈라진다.
+- 우회하면 코드오너 확인 없이 `main`에 반영되고 운영 배포로 이어질 수 있다.
+
 ## 같이 알아둘 것
 - PR 리뷰 반영·머지는 기본적으로 Assignee 담당. 마지막 푸시자 본인 승인은 `require_last_push_approval` 때문에 승인 수에 안 들어간다.
 - 보호된 `develop`은 직접 푸시가 거부(`Changes must be made through a pull request`)되므로 리뷰 반영 커밋은 별도 브랜치+PR로 올린다.
@@ -35,3 +44,4 @@ updated: 2026-10-01
 
 ## 출처
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2) — [[JOBIS-FE-V2/프로젝트-현황]]
+- Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2) — PR #217 bypass 머지 안내

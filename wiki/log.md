@@ -2920,3 +2920,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[xquare-openapi-frontend/API-접근-단계-조정안과-데이터-수집-변경안-2026-12-01]] — admin 권한 분리 `SCHEDULE_MANAGER`의 권한 범위, 프론트 대응, role 부여 API 추가
 - 갱신: index.md — 해당 페이지 요약에 12-04 내용 추가
 - 비고: 팀 공유용 메시지 초안은 제외. 세션에서는 코드 미수정. 이후 머지된 것으로 기록된 PR #143의 반영 범위는 미확인
+
+## 2026-12-05 14:39 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2)
+- 갱신: [[GitHub-closing-keyword-기본브랜치-PR-자동닫힘과-코드오너-룰셋]] — 룰셋별 bypass 범위, 새 PR 화면의 우회 체크박스 문제, `gh pr merge --admin`, develop→main은 merge commit
+- 갱신: index.md — 해당 페이지 요약에 추가
+- 비고: 기존 화면 전환 후 체크박스 표시 여부와 PR #217 머지 여부는 세션에서 미확인
