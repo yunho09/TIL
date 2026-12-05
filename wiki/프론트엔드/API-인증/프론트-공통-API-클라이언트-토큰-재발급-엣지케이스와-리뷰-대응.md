@@ -1,6 +1,6 @@
 ---
 tags: [auth, token-refresh, fetch, web-locks, single-flight, code-review, xquare]
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 # 프론트 공통 API 클라이언트 — 토큰 재발급 엣지케이스와 리뷰 대응
@@ -10,7 +10,7 @@ fetch만으로 만든 공통 API 클라이언트(`packages/api`, `@xquare/api`)�
 ## 서버 전제 (이 프로젝트)
 - 재발급 토큰(refresh)은 **한 번 쓰면 폐기**. 로그인 실패·access 만료·refresh 만료가 **전부 401**이라 상태 코드로는 구분 불가 → **`code`(`INVALID_CREDENTIALS`/`INVALID_TOKEN`/`INVALID_REFRESH_TOKEN`)로 재발급 여부를 판단**한다.
 - **없는 경로도 401 `INVALID_TOKEN`** → 경로 오타면 재발급이 한 번 돈 뒤 401이 남는다. 401이 계속 나면 경로부터 확인(README에 명시).
-- 서버에 로그아웃 API가 없어 로그아웃 = 저장 토큰 삭제 + `/login` 이동.
+- 서버에 로그아웃 API가 없어 로그아웃 = 저장 토큰 삭제 + `/login` 이동. **(2026-12-04 갱신)** `POST /auth/logout`이 생겨, 로컬 토큰을 먼저 지우고 읽어 둔 토큰으로 서버를 호출한다(재발급 경로를 타지 않게 직접 전송, 에러 무시). → [[xquare-openapi-frontend/일정-종료일·급식-없음·로그아웃·동아리-로고-PR-139-142-2026-12-04]]
 - 로그인마다 토큰에 `UUID.randomUUID()` 고유 id가 들어가(백엔드 `JwtProvider`) **다시 로그인하면 refresh 토큰이 항상 달라진다** → "같은 refresh로 재로그인" 시나리오는 실제로 불가능(CodeRabbit 우려를 이 근거로 반박해 철회받음).
 
 ## 핵심 규칙
