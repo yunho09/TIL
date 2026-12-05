@@ -1,11 +1,11 @@
 ---
 tags: [테스트, 뮤테이션테스트, StrykerJS, 단위테스트, ToyVillage]
-updated: 2026-11-30
+updated: 2026-12-05
 ---
 
 # 뮤테이션 테스트와 StrykerJS
 
-**뮤테이션 테스트**는 소스 코드에 작은 버그를 일부러 심고, 기존 테스트가 그 버그를 잡는지 보는 "테스트의 테스트"다. JS/TS 도구는 **StrykerJS**이며 단위 테스트 위에서 돌리는 것이 현실적이다. ToyVillage-Admin-FE는 2026-11-29 기준 라이브러리 추가 PR(#305)만 올렸고, 설정·테스트·CI는 아직 없다.
+**뮤테이션 테스트**는 소스 코드에 작은 버그를 일부러 심고, 기존 테스트가 그 버그를 잡는지 보는 "테스트의 테스트"다. JS/TS 도구는 **StrykerJS**이며 단위 테스트 위에서 돌리는 것이 현실적이다. ToyVillage-Admin-FE는 라이브러리 추가(#305, 머지) 뒤 단위 테스트 PR #308을 올렸고(2026-12 초, 세션 종료 시점 CI 통과·리뷰 대기), 뮤테이션 설정은 로컬 구현만 해 둔 상태다.
 
 ## 핵심 개념
 
@@ -191,6 +191,8 @@ export default {
 
 ## ToyVillage-Admin-FE 도입 검토 (2026-11-29)
 
+> 아래는 초기 검토 기록. 이후 확정·구현된 내용은 "합의안 v3와 구현" 절이 우선한다.
+
 세션 시점의 코드 확인 결과:
 
 - 테스트는 **Playwright e2e**와 하네스용 `node --test`뿐, **vitest/jest 없음** → 지금 Stryker를 실행해도 돌릴 단위 테스트가 없음
@@ -280,6 +282,84 @@ export default {
 - 전부 `devDependencies`라 배포 번들에는 안 들어감
 - PR을 줄이려면 `vitest`만 남기고 Stryker 두 개를 빼는 선택지를 제안함 (세션 종료 시점에 미답)
 
+## 합의안 v3와 구현 (2026-12 초)
+
+팀원 리뷰를 몇 차례 거쳐 확정한 계획(v3)과 실제 구현 결과.
+
+### 결정과 근거
+
+- **fix 이력 확인(0단계)** 후 시험 대상을 정함. fix 커밋 22개(`--no-merges`) 분류:
+  - `NoticeForm.tsx` 15개: 화면·스타일·연결 9 / API 전송값 4 / 분류 선택 상태 2
+  - `DataTable.tsx` 7개: 전부 스타일·화면 동작. `buildPageItems`는 fix된 적 없음
+  - 계산 버그는 확인 못 함 → **화면 속 로직 분리는 앞당기지 않음**. 큰 diff 몇 개는 조건문 위주로만 훑어 한두 건 오차 가능
+- 시험 대상은 예약 `validation.ts`(경계값·fix 이력)와 `calendarDate.ts`(시간대 고정 시험) 2개. "버그를 막으려고"가 아니라 **효과를 알아보는 시험 도입**
+- **import 제한은 테스트가 있는 로직 파일에만**
+  - `model/`·`lib/` 전체에 걸면 lint가 깨짐: `.ts` 82개 중 12개가 라이브러리·API를 import하며, FSD에서 `model/`에 두는 정상적인 hook·store·타입 import가 섞여 있음
+  - 규칙 목적이 "단위 테스트 대상은 순수하게 유지"이므로 범위를 거꾸로 잡음
+- **단위 테스트는 구현 담당이 구현과 함께 작성**, 개발자가 리뷰
+  - "테스트 담당이 작성"은 하네스와 모순: 테스트 담당은 해당 기능의 `src/**`를 읽지 못하고 구현보다 먼저 쓰는데, 단위 테스트는 함수 이름·인자·반환 형태를 알아야 함
+  - 기존 기대값은 **개발자 승인 없이** 수정 금지, 수정하면 PR에 `기대값 수정: 파일·이유` 기록
+  - freeze가 없어 프롬프트 지시일 뿐이며 **강제 장치 없음**
+- 뮤테이션: PR 템플릿에 `뮤테이션: 살아남음 n / 제외 n`, 점수로 막지 않음
+- 이후: 주 1회 전체 실행은 **GitHub Actions schedule**로(로컬에 맡기면 결국 안 돌림), 칸이 **실제로 채워진** PR 5개가 쌓이면 CI 리포트 검토
+
+### 설정할 때의 함정
+
+- **ESLint flat config의 `files: []`는 에러** (ESLint 10.6.0 확인: `Key "files": Expected value to be a non-empty array`). 대상을 자동 생성하면 목록이 있을 때만 블록을 넣는다
+
+```js
+const unitTested = globSync('src/**/*.test.ts').map((p) => p.replace(/\.test\.ts$/, '.ts'))
+// defineConfig 배열 안
+...(unitTested.length ? [{ files: unitTested, rules: { /* ... */ } }] : []),
+```
+
+- 타입 import 허용: `@typescript-eslint/no-restricted-imports`의 `allowTypeImports: true`
+- **시간대 고정은 스크립트에서**: `"test:unit": "TZ=Asia/Seoul vitest run"`. 설정 파일에서 `process.env.TZ`를 바꾸는 방식은 pool에 따라 안 먹을 수 있음(팀원 지적, 실험은 안 함)
+- Stryker는 `test:unit`을 거치지 않고 vitest를 직접 부르므로 **뮤테이션 명령에도 TZ**를 넣어야 함
+- 테스트는 소스 옆(`foo.ts` → `foo.test.ts`). 이 프로젝트는 Next가 아니라 **Vite**: `tsc -b`가 테스트도 타입 검사하고(타입 오류 주입으로 확인), 아무도 import하지 않아 번들에는 안 들어감
+- 바뀐 파일 뮤테이션 스크립트:
+  - 같은 이름 `.test.ts`가 있는 파일만 `--mutate`에 전달 (테스트 없는 파일은 전부 survived라 무의미). `--mutate`는 설정 파일의 `mutate`보다 우선
+  - 테스트만 바뀌면 짝 소스를 대상에 넣고, 대상이 0개면 Stryker를 부르지 않고 exit 0
+
+### 구현 결과
+
+- 이슈 #307 / **PR #308** `#307/unit-test` (A: 단위 테스트만), `src` 소스는 수정 없음
+  - `vitest.config.ts`: `vite.config.ts`를 merge(`@/` alias 유지, 빌드 설정은 안 건드림), `include`는 `src/**/*.test.ts`. `tsconfig.node.json`에도 추가
+  - 테스트 2개 파일 56개, CI `check` job에 `yarn test:unit`(실패 시 차단)
+  - 근거 없이 지금 동작만 고정한 테스트는 이름을 `현재 동작 고정:`으로 시작
+  - ESLint 금지 대상: `react`, `react-dom`, `axios`(하위 경로 포함), `**/api`, `**/api/**`
+  - 문서 `harness/shared/unit-test.md`와 harness README·code-rules·team-rules·구현 담당 지침·`publish.md` 연결, PR 템플릿에 `기대값 수정:` 줄
+  - `scrollToFirstError`는 jsdom을 추가하지 않고 `vi.stubGlobal`로 `document`·`requestAnimationFrame`을 흉내 내 테스트
+- CI(Node 24, UTC)에서 56개 통과. CodeRabbit 지적으로 `publish.md`·구현 담당 지침의 기대값 문구를 "개발자 승인 없이"로 통일(`e4c20807`)
+- 같은 CI에서 `feed-detail.spec.ts` S7, `feed-list.spec.ts` S3 e2e가 재시도로 통과(flaky, 원인 미확인)
+- **제한의 한계**: API를 다시 내보내는 barrel import(`@/entities/reservation` 등), `@tanstack/react-query`, `react-router-dom`은 막지 않음
+- **B(뮤테이션)는 미반영**: `stryker.config.mjs`(vitest runner, `break: null`), `scripts/mutation-changed.mjs`(`--base <ref>`·`--dry-run` 옵션), `test:mutation`·`test:mutation:changed`. 백업 패치 `.omc/artifacts/unit-test-B/full-A-and-B.patch`, #308 머지 후 별도 PR 예정
+
+### 첫 뮤테이션 실행 결과 (로컬)
+
+| 시점 | killed | survived | 점수 |
+|---|---|---|---|
+| 처음 | 160 | 8 | 95.24% |
+| 테스트 보강 후 | 162 | 6 | 96.43% |
+
+- 보강으로 잡은 2개: 형식 에러가 난 칸에 순서 에러가 덧붙거나 덮어써지는 경우(사용자에게 보이는 차이) → `9999→1000`, `1300→0960` 케이스 추가
+- 남은 6개의 유형 (제외 주석은 소스를 안 건드리려고 달지 않음)
+  - 결과가 같은 변형 4개: 뒤에서 다시 자르는 `.slice(0, 4)` 제거, 형식 검사를 통과한 시각끼리는 순서가 유지되는 `Number(...)` 변형
+  - 화면에서 닿을 수 없는 입력 1개: 입력 컴포넌트가 숫자만 저장
+  - 객체 동일성만 다른 1개: `<=`→`<`가 같은 값의 새 객체를 돌려줌
+
+### 테스트하며 드러난 동작 (고치지 않음, 의도 확인 필요)
+
+- 예약 입장·퇴장 시각이 같아도 검증 통과 (0분 방문)
+- 인원·입장료는 빈 값만 검사 (함수 기준 `abc`, `-1`도 통과. 화면 입력에서 막는지는 미확인)
+- 시간 칸은 오른쪽을 0으로 채워 `1`이 10:00으로 통과 (코드 주석·커밋 `c2ea0a37`상 의도)
+
+## 상충하는 정보
+
+- fix 커밋 집계: 11-29 초기 집계는 "301개 중 `model/`·`lib/` 18개", 이후 팀 공유본은 "307개 중 `.tsx` 208개, `model/`·`lib/` 19개". 두 번째 기준으로도 버그는 주로 화면 파일
+- "위험이 높은 로직 파일 5개 우선"이라는 초기 근거는 **틀렸음**(팀원 지적): `exportPeriod.ts`·dashboard `format.ts`는 fix 이력 0, `draft.ts`·`validation.ts`·`calendarDate.ts`는 각 1건. 도구 시험용 파일로 재정의
+- `DataTable.tsx` fix 수는 세션 중간에 8번이라 했으나 `--no-merges` 기준 7번
+
 ## 관련
 
 - [[ToyVillage-Admin-FE/프로젝트-현황]]
@@ -289,5 +369,5 @@ export default {
 
 ## 출처
 
-- Claude Code 세션 자동 캡처 (/work/code/project/ToyVillage-Admin-FE), 2026-11-29, 2026-11-30
+- Claude Code 세션 자동 캡처 (/work/code/project/ToyVillage-Admin-FE), 2026-11-29, 2026-11-30, 2026-12-05
 - https://velog.io/@k-svelte-master/ai-generated-tests-mutation-testing (세션에서 요약한 내용을 옮김)
