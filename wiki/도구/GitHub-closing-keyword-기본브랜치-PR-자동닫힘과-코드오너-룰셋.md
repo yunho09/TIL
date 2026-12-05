@@ -28,6 +28,16 @@ updated: 2026-12-05
 - 급할 때 선택지: 오너 승인 받기 / 관리자 bypass 머지 / 코드오너 옵션 **잠깐 끄고 머지한 직후 즉시 복구**(백업 → 한 필드만 변경 → 머지 → 복구 순서로 진행해 원래 설정과 동일하게 복원).
 - 필수 상태 체크가 없는 룰셋이면 실패한 체크(유령 Workers Builds 등)는 머지를 막지 않고 `UNSTABLE`로만 표시된다.
 
+## 룰셋에 관리자 bypass 추가 (JOBIS-FE-V2 PR #179, 2026-12-02 캡처)
+- 증상: `develop`→`main` PR #179가 빌드 검사 4개·CodeRabbit을 모두 통과했는데도 머지 불가. 원인은 두 가지가 겹친 것.
+  - `Protect Main`이 코드오너 승인을 요구하는데(`* @seungw0o @1408bg`) 받은 승인은 오너가 아닌 사람 것뿐이었다.
+  - 룰셋의 bypass 대상이 **아무도 지정돼 있지 않아** 저장소 관리자 권한으로도 넘길 수 없었다. 룰셋은 admin이라고 자동으로 우회되지 않는다.
+- 해결: `Protect Main`의 bypass 목록에 **Repository admin**을 추가하되 **PR을 통한 머지에서만** 우회하도록 설정. API로 재확인해 현재 계정의 우회 가능 상태를 확인했다.
+- 유지되는 것: 브랜치 삭제 금지, force push 금지, PR 필수. 관리자가 아닌 사람은 여전히 코드오너 승인이 필요하다.
+- 우회 권한이 생겨도 PR은 계속 `BLOCKED`로 표시된다. 일반 머지가 막혔다는 뜻이고 관리자는 우회 머지할 수 있다. 실제로 `gh pr merge 179 --admin --merge` 방식으로 안내한 뒤 PR #179를 머지해 `origin/main` 반영까지 확인했다.
+- 이 머지로 `main`의 Workers 배포(admin-v2, student-v2)가 실행될 수 있다. 배포 결과는 세션에서 **미확인**.
+- 아래 PR #217 때 "`Protect Main`은 PR을 통해서만 우회 가능"했던 것은 이 설정 변경의 결과로 보인다. (Claude 보충, PR 번호 순서에 근거한 추정)
+
 ## 관리자 bypass 머지 (JOBIS-FE-V2 PR #217, 2026-12 세션)
 - bypass 권한은 **룰셋마다 따로** 있다. 이 저장소의 admin은 `Protect Develop`은 항상, `Protect Main`은 **PR을 통해서만** 우회할 수 있었다. 이미 권한이 있으면 "bypass 등록"을 위해 설정을 바꿀 필요가 없다.
 - 막힌 이유: 충돌 없음·체크 전부 성공·리뷰 스레드 없음이어도, 승인자 둘이 모두 코드오너가 아니라서 `REVIEW_REQUIRED`/`BLOCKED`였다.
@@ -62,3 +72,4 @@ updated: 2026-12-05
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2) — [[JOBIS-FE-V2/프로젝트-현황]]
 - Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2) — PR #217 bypass 머지 안내
 - Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE) — 브랜치 보호 규칙의 admin bypass 확인
+- Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2) — `Protect Main`에 관리자 bypass 추가 후 PR #179 머지

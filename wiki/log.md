@@ -2957,3 +2957,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[Cloudflare-Workers-Builds-모노레포-앱별-Worker]] — 기업 앱 Worker/Pages 이름에 대한 상충하는 정보 추가
 - 갱신: index.md — 새 페이지 한 줄 요약 추가
 - 비고: Cloudflare 업로드와 커밋은 세션에서 하지 않음. 대시보드 계정 ID·URL과 브라우저 자동화 안내문은 제외
+
+## 2026-12-05 14:44 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2)
+- 갱신: [[GitHub-closing-keyword-기본브랜치-PR-자동닫힘과-코드오너-룰셋]] — bypass 대상이 없던 `Protect Main`에 Repository admin(PR 머지 한정)을 추가하고 PR #179를 머지한 사례 추가
+- 갱신: index.md — 해당 페이지 요약에 내용 추가
+- 비고: 새 페이지 없음. Workers 배포 결과는 미확인. 홈 워크트리를 develop으로 바꾼 작업은 일회성이라 제외
