@@ -1,6 +1,6 @@
 ---
 tags: [GNOME, 카카오톡, Wine, 독, 알림, 확장]
-updated: 2026-11-20
+updated: 2026-12-10
 ---
 
 # 카카오톡(Wine) 메시지 올 때 독 올라옴 차단과 내용 알림 실패
@@ -16,6 +16,11 @@ Wine 카카오톡에 메시지가 오면 창이 '주의 요청'을 보내 GNOME�
 - `kakao-dock@yunho.local`: 카톡 창에 한해 독의 urgent 처리를 막는 확장. 다음 로그인에도 자동 켜짐.
 - 격리 테스트 셸에서 카톡 창은 '준비됨'만 뜨고 독 불변, 다른 앱은 원래대로 독 반응을 확인. 실제 메시지로는 아직 미확인(Claude 보충: 다음 메시지 때 확인 필요).
 - 앞서 만든 "준비됨까지 차단+내용 알림" 확장(`kakao-notify@yunho.local`), 중계 스크립트, 실행기 변경은 모두 삭제하고 실행기를 원복.
+
+## 재발과 전체 차단 (2026-12-10)
+- "카카오톡이나 뭐가 올 때 독이 올라온다"는 증상이 다시 보고됐다. `kakao-dock` 확장을 넣은 뒤인데도 올라온 이유(어느 앱이었는지, 확장 동작 여부)는 확인되지 않았다.
+- **앱이 주의를 요청할 때 독이 올라오는 기능 자체를 설정 한 줄로 껐다** (Claude 보충: dash-to-dock `show-dock-urgent-notify`를 `false`). 모든 앱에 적용되고 알림은 그대로 온다.
+- 또 올라오면 어떤 앱 알림 때였는지 확인한다.
 
 ## 내용 알림이 안 된 이유
 - 시도한 방식: Wine 디버그 로그(`WINEDEBUG`로 stderr)에서 카톡의 오른쪽 아래 팝업 창에 그려지는 글자(DrawTextExW)를 읽어 GNOME 알림으로 중계.
@@ -39,4 +44,5 @@ Wine 카카오톡에 메시지가 오면 창이 '주의 요청'을 보내 GNOME�
 - [[독-실행-점-사라짐-런처-수정-직후-재실행]]
 
 ## 출처
+- Claude Code 세션 자동 캡처 (/home/yunho/.claude/projects/-home-yunho/memory), 2026-12-10
 - [[raw/Claude Code 세션 자동 캡처 (/home/yunho/.claude/projects/-home-yunho/memory)]]
