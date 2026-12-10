@@ -1,6 +1,6 @@
 ---
 tags: [JKYMHS, 배포, xquare, systemd, Spring, Cloudflare, 프록시]
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 # 생 컨테이너 직접 배포 — systemd·자동 배포·프록시 뒤 실제 IP
 
@@ -135,7 +135,23 @@ jkymhs.service (Spring Boot, 전용 리눅스 계정 jkymhs, 메모리 최대 1G
 - 2~4단계 결과는 기록에 없다(**키 일치·재시작 반영·실제 추천 성공은 미확인**).
 - 긴 명령 붙여넣기가 계속 깨지면, PC에 점검 스크립트를 만들어 `ssh -T jkymhs < 스크립트.sh`로 표준 입력에 흘려보내는 방법을 제안했다(이 서버에서 동작하는지 미확인). `ssh jkymhs "명령"`은 실행되지 않고 접속만 됐다.
 
+## 도커 전환 검토 (2026-12-10, 미결정)
+| | 지금(systemd + jar) | 도커 |
+|---|---|---|
+| 배포·되돌리기 | 서버에서 빌드, `app.jar.prev` 하나 | Actions가 GHCR에 이미지, 커밋 SHA 태그로 확인·롤백 |
+| 환경변수 | `/etc/jkymhs/jkymhs.env` | compose `env_file`로 거의 그대로 |
+| MySQL·Redis 주소 | `localhost` | compose면 서비스 이름, 호스트에 두면 `host.docker.internal`이나 호스트 네트워크 |
+| 시간대 | 호스트(Asia/Seoul) | 이미지 기본 UTC → `TZ=Asia/Seoul` 필수 |
+| 메모리(4GB) | `-Xmx1g` | `mem_limit` + `-XX:MaxRAMPercentage`, 이미지 빌드는 Actions에서 |
+| 로그 | `journalctl` | `docker logs`, `max-size` 안 걸면 20GB 디스크가 참 |
+| 로컬·운영 차이 | collation이 다름(`unicode_ci` vs `0900_ai_ci`) | 같은 이미지·설정으로 맞춤 |
+
+- **먼저 확인**: Xquare LXC 안에서 도커가 도는지(Proxmox nesting 필요, `docker run hello-world`).
+- 제안은 앱만 도커로 옮기고 MySQL·Redis는 호스트에 두는 것(데이터 이전 없음).
+
 ## 상충하는 정보
+- (2026-12-10) 같은 날 세션 마지막에 "CI(`ci.yml`)는 테스트만 하고 배포 단계가 없어 **develop에 머지해도 jar가 안 바뀐다**"고 판단했으나, 위의 서버 측 `jkymhs-autodeploy` 타이머를 확인하지 않은 판단이다. PR #43~#51 반영 여부는 미확인 — `cat /opt/jkymhs/DEPLOYED`, `journalctl -u jkymhs-autodeploy`로 확인한다. (`ssh 호스트 "명령"` 형식은 이 서버에서 동작하지 않는다는 위 기록에도 주의)
+- 위 "레포에 CI가 없다"는 이제 사실이 아니다. `ci.yml`이 PR 테스트를 돌린다.
 - 위 "AI는 mock 모드"(2026-11-18)·"AI 서버 위치 미정"은 이후 바뀌었다: 2026-12-04에는 배포 서버가 `AI_PROVIDER=http`로 설정돼 있고 AI 서버는 별도 내부 IP(`10.0.1.34:8000`)에 있다. [[AI-스키마-분리와-view-데이터-계약]]의 "`127.0.0.1:8000`(예정) 호출"과도 다르다.
 - 위 "AI 서버는 DB 접근이 필요 없다"(PR #30 기준)와 달리, 2026-11-26에는 AI용 스키마 `jkymhs_ai`를 따로 두는 방향을 논의했다(미생성). 그러면 AI 서버가 다른 인스턴스에 있는 방안은 DB를 쓸 수 없다. 상세는 [[AI-스키마-분리와-view-데이터-계약]].
 - (뒤이은 논의) 다른 인스턴스의 AI 서버도 115의 MySQL을 내부망에 열고 view 전용 읽기 계정을 주면 메인 데이터를 읽을 수 있다(제안, 미확정). 위 "DB를 쓸 수 없다"는 MySQL을 `127.0.0.1`로만 두는 경우에 한한다.
@@ -143,3 +159,4 @@ jkymhs.service (Spring Boot, 전용 리눅스 계정 jkymhs, 메모리 최대 1G
 ## 출처
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/JKYMHS-Backend/develop-2)
 - Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend)
+- Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend/.claude/worktrees/portfolio-writing-plan-646c53)

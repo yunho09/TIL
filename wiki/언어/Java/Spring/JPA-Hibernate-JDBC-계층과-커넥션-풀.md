@@ -1,6 +1,6 @@
 ---
 tags: [spring, jpa, hibernate, jdbc, 커넥션풀, 면접]
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # JPA-Hibernate-JDBC 계층과 커넥션 풀
@@ -44,6 +44,12 @@ DB
 - 크다고 무조건 좋지 않다. DB도 커넥션마다 자원을 쓴다
 - Spring Boot 기본 커넥션 풀은 **HikariCP**
 - 트랜잭션이 길면 그동안 반납하지 못한다 → `@Transactional` 안에서 외부 API를 호출하면 풀이 금방 바닥날 수 있다
+
+## 실측: 긴 트랜잭션과 이벤트 N+1 (어디갈래, 2026-12-10)
+- `JpaTransactionManager`는 **첫 쿼리가 아니라 `@Transactional`에 들어갈 때** 커넥션을 잡고 커밋까지 쥔다.
+- 외부 API 4초 지연·풀 10개·동시 저장 20건: 메서드 전체 트랜잭션은 저장 10건 실패에 상관없는 조회 API까지 실패. 외부 호출을 밖으로 빼고 쓰기만 `TransactionTemplate`으로 감싸자 실패 0건. 풀을 늘리는 것은 외부 장애가 DB로 번지는 구조를 남긴다.
+- **N+1은 지연 로딩에서만 생기지 않는다**: 항목마다 `@Async` `AFTER_COMMIT` `REQUIRES_NEW` 이벤트를 발행해도 생긴다(30곳 저장에 SQL 2,595개). 묶음 이벤트 1개로 159개.
+- 상세: [[JKYMHS-Backend/성능-개선-6건-구현과-측정-결과-2026-12]] (출처: Claude Code 세션 자동 캡처, /work/code/project/JKYMHS-Backend/.claude/worktrees/portfolio-writing-plan-646c53)
 
 ## 면접에서 말할 문장
 

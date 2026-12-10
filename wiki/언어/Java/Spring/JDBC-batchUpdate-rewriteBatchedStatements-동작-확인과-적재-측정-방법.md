@@ -1,6 +1,6 @@
 ---
 tags: [Spring, JDBC, MySQL, 성능측정, JPA]
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 # JDBC batchUpdate와 rewriteBatchedStatements — 동작 확인과 적재 측정 방법
 
@@ -27,6 +27,12 @@ MySQL Connector/J는 기본 설정에서 `batchUpdate`로 묶은 문장을 **서
   @TestPropertySource(properties =
       "spring.datasource.hikari.data-source-properties.rewriteBatchedStatements=true")
   ```
+
+## UPDATE batch 직접 측정 (2026-12-10, 위 "직접 측정 안 함"의 후속)
+- 5,000건 UPDATE가 `;`로 이은 multi-statement 5번으로 갔다. **서버는 문장을 하나씩 실행·계수**하므로 `Questions`·`Com_update`·general_log 항목 수는 안 줄고 왕복만 준다(왕복 수는 `;` 패턴에서 추정). 시간은 710 → 402ms(잠정치).
+- `allowMultiQueries`는 필요 없다. 공식 문서상 rewrite는 설정과 무관하게 multi-queries를 쓴다.
+- `hibernate.jdbc.batch_size`를 나중에 켜면 rewrite된 반환값이 `SUCCESS_NO_INFO`라 Hibernate가 검사를 건너뛰어 낙관락 충돌을 놓칠 수 있다(리뷰 지적, 미검증).
+- 대량 적재가 안 빨라지면 rewrite 대상이 아닌 구간(건별 SELECT·커밋)을 본다. 어디갈래에서는 건별 커밋을 1,000건 청크로 묶은 것이 175.5 → 5.4초의 대부분이었다([[JKYMHS-Backend/성능-개선-6건-구현과-측정-결과-2026-12]]).
 
 ## JPA와 비교할 때
 - id를 직접 넣는 엔티티는 `saveAll`이 `merge`로 가서 행마다 SELECT가 먼저 나간다. `Persistable.isNew()`를 구현하면 `persist`로 간다.

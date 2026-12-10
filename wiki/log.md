@@ -3091,3 +3091,14 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[나인와트-제출본-이력서-자소서-확정과-검토-2026-12]] — 제출 파일 3개 재저장, 자격증명 통일, 링크
 - 갱신: index.md — 두 페이지 요약
 - 비고: 스킬 문서 본문, Figma 편집 과정·노드 ID, 친구 포폴 문장 제안, 선생님·친구 개인정보는 제외
+
+## 2026-12-10 17:13 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend/.claude/worktrees/portfolio-writing-plan-646c53)
+- 생성: [[JKYMHS-Backend/성능-개선-6건-구현과-측정-결과-2026-12]], [[JdbcTemplate과-Hibernate의-LocalDateTime-시간대-불일치]]
+- 갱신: [[JDBC-batchUpdate-rewriteBatchedStatements-동작-확인과-적재-측정-방법]] — UPDATE batch 직접 측정
+- 갱신: [[JPA-Hibernate-JDBC-계층과-커넥션-풀]] — 트랜잭션 범위·이벤트 N+1 실측
+- 갱신: [[MySQL-연동]] — ddl-auto update의 인덱스 처리
+- 갱신: [[JKYMHS-Backend/성능-측정-기준선과-개선-후보]] — 후속 페이지 링크
+- 갱신: [[JKYMHS-Backend/생-컨테이너-직접-배포-systemd-자동배포-프록시-IP]] — 도커 전환 비교, 배포 반영 서술 상충
+- 갱신: index.md
+- 비고: 스킬 문서 본문, Figma 편집 과정, 일꾼 대기 알림, 다른 세션과 주고받은 이력서 문장 검토, 개인정보는 제외. 캡처가 커서 스킬 문서 등 일부 구간은 읽지 않았고, 초기 조사 보고의 잠정 내용은 후속 측정 결과를 우선함

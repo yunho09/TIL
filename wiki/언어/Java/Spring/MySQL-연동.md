@@ -4,7 +4,7 @@ tags:
   - mysql
   - docker
   - jpa
-updated: 2026-09-02
+updated: 2026-12-10
 ---
 
 # MySQL 연동
@@ -73,6 +73,12 @@ docker exec spring-practice-mysql mysql -uspring -pspring1234 \
 | `update` | 없으면 만들고, 필드 늘면 컬럼 추가 | 개발/학습 (지금) |
 | `create` | 매번 새로 — **데이터 날아감** | 실험 |
 | `none` | 아무것도 안 함 | 운영 기본 |
+
+### `update`와 인덱스 (2026-12-10, Hibernate 7.4.5)
+- 인덱스는 **이름으로만 찾고 없을 때만 만든다**. 이름을 둔 채 `columnList`만 바꾸면 반영되지 않는다 → 새 이름을 쓴다.
+- 옛 인덱스는 **지우지 않는다** → `ALTER TABLE ... DROP INDEX ..., ALGORITHM=INPLACE, LOCK=NONE`을 손으로 실행한다. 이전 코드로 롤백하면 옛 인덱스가 다시 생긴다.
+- `@Index(columnList = "... popularity_score desc ...")`의 `desc`는 실제 내림차순 인덱스로 만들어진다. 정렬 방향이 섞인 `ORDER BY`(DESC, ASC, ASC)를 filesort 없이 처리할 때 쓴다 → [[JKYMHS-Backend/성능-개선-6건-구현과-측정-결과-2026-12]].
+- 출처: Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend/.claude/worktrees/portfolio-writing-plan-646c53)
 
 ## 확인 문제
 
