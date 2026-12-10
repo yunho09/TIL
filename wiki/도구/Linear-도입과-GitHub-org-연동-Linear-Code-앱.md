@@ -1,6 +1,6 @@
 ---
 tags: [linear, github, 이슈관리, 워크플로]
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Linear 도입과 GitHub org 연동 (Linear Code 앱)
@@ -82,6 +82,13 @@ GitHub Issues 중심이던 팀에 Linear를 도입할 때의 개념 대응, 워�
 - (Claude 보충) 한 이슈의 일부만 하는 PR은 `Closes` 대신 `Part of OPN-번호`를 쓰고, 브랜치 이름의 자동 연결도 확인한다.
 - 같은 날 백엔드 PR이 머지된 이슈 7건은 Todo로 남아 있어 수동으로 완료 처리했다. 상태 정리 때는 양쪽 방향의 어긋남을 모두 본다.
 
+## 도입 결정 기록의 빈 곳 (2026-12-10 재조사)
+포폴에 쓰려고 Discord `#open`·`#be` 일부, GitHub PR #21, 노션을 다시 읽은 결과.
+- **찬반**: 10/23에 팀원 4명 모두 "찬". 반대 의견이나 이유를 적은 글은 없다.
+- **도구 비교**: GitHub Projects·Notion 등과 비교한 기록은 찾지 못했다 → "비교해서 골랐다"고 쓰지 않는다.
+- **접은 첫 방식**: PR #21은 10/28 23:35에 올리고 21분 뒤 닫았다. 재조사에서는 닫은 이유를 못 찾았다(위 10/29 절에는 "상태를 수동 관리하기로 해 CI가 의미 없어짐"으로 남아 있다). Linear 이슈 26개를 만들었다 지운 것은 노션 기록에만 있다.
+- **도입 뒤**: 팀원이 처음엔 Linear를 잘 열지 않아 11/10·11/11에 다시 공지했다. 질문 횟수 3→3번의 원인은 후보일 뿐 확정이 아니다.
+
 ## 상충하는 정보
 - **AI의 이슈 생성**: 10/29 기록은 "이슈는 사람이 만들고 AI는 만들지 않는다"(사용자 지시)였다. 2026-12-01에는 사용자가 새로 나온 일을 모두 Linear에 추가해 달라고 요청해 AI가 21건을 만들었다. 상시 규칙이 바뀐 것인지는 확인되지 않았으므로, **명시적으로 요청받았을 때만** 만든다.
 - 이렇게 Linear에서 만든 21건은 GitHub에 없다. 팀원이 같은 일의 GitHub 이슈를 만들면 중복이 생기므로 PR 제목·브랜치에 `OPN-번호`를 넣는다.
@@ -95,3 +102,4 @@ GitHub Issues 중심이던 팀에 Linear를 도입할 때의 개념 대응, 워�
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend/.claude/worktrees/sync-task-progress-f36bef, 2026-11-12)
 - Claude Code 세션 자동 캡처 (/data/project/xquare-openapi-frontend, 2026-11-23)
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/spurdog, 2026-12-01)
+- Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend, 2026-12-10)

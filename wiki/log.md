@@ -3028,3 +3028,12 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[JOBIS-FE-V2/포트폴리오-이슈-선정과-Sentry-측정-정리-2026-11]] — Sentry 실데이터·빌드 크기 baseline, 이력서·자소서 검증 근거와 면접 약점
 - 갱신: index.md — 위 페이지 요약
 - 비고: 새 페이지 없음. 스킬 문서 본문, Figma 편집 진행 상황, 세션 간 전달 상태, 측정 위임 프롬프트는 제외
+
+## 2026-12-10 17:03 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
+- 갱신: [[xquare-openapi-frontend/프로젝트-현황]] — 포폴 PM 이슈 재구성, 이력서·자소서 검증, 면접 질문과 약점, 로드맵 근거 상충
+- 갱신: [[xquare-openapi-frontend/DSM-Open-API-데이터-수집-루트]] — Discord 스레드 추가 확인, 학생 명단 처리 상충
+- 갱신: [[Linear-도입과-GitHub-org-연동-Linear-Code-앱]] — 도입 결정 기록의 빈 곳
+- 갱신: [[포트폴리오-v2-확정-기준과-문장-피드백-2026-12]] — PM 이슈 형식과 수치 칸 기준
+- 갱신: index.md — 위 4개 페이지 요약
+- 비고: 새 페이지 없음. 스킬 문서 본문, 노드 ID·편집 진행 상황, 세션 간 전달 상태는 제외
