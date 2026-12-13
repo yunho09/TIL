@@ -1,6 +1,6 @@
 ---
 tags: [figma, mcp, design-to-code]
-updated: 2026-12-01
+updated: 2026-12-13
 ---
 
 # Figma Dev Mode MCP
@@ -45,6 +45,26 @@ Figma 시안의 이미지를 코드에 그대로 박아 넣을 때(하드코딩 
 - 기존 PDF가 Chrome 인쇄본이고 HTML 원본이 없으면 Figma 재내보내기의 쪽 크기가 달라진다(A4 595×842pt → 794×1123pt, 인쇄 시 A4로 축소). 이전 파일은 덮어쓰지 말고 날짜·구성별로 이름을 구분해 둔다.
 - Plugin API 텍스트 수정은 폰트 로드 → `await` → 변경 → 노드 ID 반환 순서. 숫자 자릿수가 같으면 레이아웃이 안 밀려, 줄바꿈이 바뀐 곳만 스크린샷으로 확인하면 충분했다.
 
+## 링크가 살아 있는 PDF 뽑기: `download_assets` (2026-12-13 추가)
+Claude가 Figma 프레임을 **하이퍼링크가 열리는 PDF**로 저장하는 방법. 이력서·자소서·포트폴리오에서 확인했다.
+
+1. 프레임(쪽)마다 `download_assets(fileKey, nodeId, defaultFormat="pdf")`를 호출한다. 응답의 `export`에 **임시 URL**이 온다.
+2. URL을 바로 `curl`로 내려받는다.
+3. `pdfunite p1.pdf … pN.pdf merged.pdf`로 합친다.
+4. A4로 맞춘다: `gs -o out.pdf -sDEVICE=pdfwrite -sPAPERSIZE=a4 -dFIXEDMEDIA -dPDFFitPage merged.pdf`
+5. `pdfinfo out.pdf`(쪽수·크기), `pdfinfo -url out.pdf`(링크)로 확인하고, 이전 파일의 링크 목록과 비교한다. 쪽은 렌더해서 눈으로도 본다.
+
+안 됐던 방법:
+- `use_figma`의 `exportAsync` PDF는 결과가 너무 커서 돌려받지 못했다.
+- `get_screenshot`은 794×1123 해상도라 인쇄하면 흐리고, 화면 캡처로 만든 PDF는 링크가 안 열린다.
+- Claude in Chrome으로 무거운 Figma 파일을 열면 화면 캡처가 30초 타임아웃을 반복했다.
+
+참고:
+- PDF에서 텍스트를 추출하면 글자가 깨지는 경우가 있어, 글자 검색으로 확인이 안 되면 렌더 화면으로 본다.
+- 한 쪽에 딱 맞춰야 하는 글 문서는 줄 간격(220% → 210%), `paragraphSpacing = 0`, 빈 구분 줄의 글자 크기 6으로 줄여 넘침을 잡았다.
+- 사용자가 "수정이 안 됐다"고 하면 노드 글자를 다시 읽어 본다. 옛 PDF나 새로 고침 전 화면을 보고 있을 수 있다.
+- 사례: [[나인와트-제출본-이력서-자소서-확정과-검토-2026-12]]
+
 ## `use_figma`로 글자를 못 바꾸는 글꼴 (2026-12-01 추가)
 - claude.ai Figma MCP의 `use_figma`는 노드의 글꼴을 로드할 수 있어야 글자를 바꾼다. **Pretendard Variable**처럼 그 실행 환경에 없는 글꼴의 텍스트는 수정할 수 없었고, 그 글자를 담은 카드를 새로 만드는 작업도 막혔다.
 - 스크립트가 중간에 이 오류로 실패하면 **아무것도 바뀌지 않는다**(전부 되돌림). 막히는 레이어(예: 사이드바)를 빼고 다시 실행한다.
@@ -70,3 +90,4 @@ Figma 시안의 이미지를 코드에 그대로 박아 넣을 때(하드코딩 
 - Claude Code 세션 자동 캡처 (/data/project/JOBIS-FE-V2, /data/project/xquare-openapi-frontend)
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/xquare-openapi-frontend/bowhead, 2026-12-01)
 - Claude Code 세션 자동 캡처 (/home/yunho/.config/Claude/scratch-workspaces/68eef3b8-da94-4db5-b563-9565e29705a3/4cebf249-3d72-4a77-a55b-e742194ef06a/scratch-2026-11-30-37e071) — 2026-11-30~12-01 세션
+- Claude Code 세션 자동 캡처 (/work/code/project/JOBIS-FE-V2) — 2026-12-13 (링크 살아 있는 PDF 내보내기)
