@@ -349,6 +349,9 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[PR-Lens/악성-PR-가정-적대적-리뷰-3라운드-교훈]] — "건너뛰는 규칙이 있으면 그 규칙이 공격면"이라 ⚫는 lock·스냅샷·미디어만 남긴 원칙 변경, 공백/줄 순서/`\r`/U+2028/이름 변경 우회 사례, 로컬 서버 Host·Origin·프레임 방어, `Sec-Fetch-Site`로 외부 링크 자동 분석 차단, `.ignore`로 Grep 숨기기 차단 (2026-10-28)
 - [[PR-Lens/가독성-개편과-PR-개요-한일-변경영역-설계]] — 코드 폭 791→1142px·sticky(`overflow: clip`)·합자 끔·대비 개선, "이 PR은" 개요(한 일 묶음 ≤8 + AI 없는 변경 영역 막대), 분석 못 한 코드 🟣 표시와 숫자·점프 일치, 점프 후 포커스(`tabindex` 함정), F5가 유료 분석을 시작하던 버그와 navigation type 수정 (2026-11-08)
 
+### 프로젝트/devlog
+- [[devlog-동기화-작업-동작-확인]] — 상주 앱이 아닌 3시간 주기 동기화 작업이라 프로세스가 없는 게 정상, `fetch failed`는 5분 뒤 재시도 확인, Gemini 503이면 AI 요약 없이 기본 형식 노트 생성 (2026-12-15)
+
 ### 인프라/쿠버네티스
 - [[워크로드-리소스-정리와-공식문서-대조-정정]] — Pod·Deployment·ReplicaSet·StatefulSet·DaemonSet·Service 정리를 영문 원본과 대조해 정정(StatefulSet `Parallel`+`maxUnavailable`>1은 롤링 업데이트도 동시 진행, `Recreate` v1.37 Alpha, `maxUnavailable` 게이트 단계, autoscale 플래그 표기 차이), 한국어 문서는 구버전 가능·WebFetch 100k 절단 대신 GitHub raw md를 curl (2026-11-09), **(2026-11-12 2차 대조)** 노션 6페이지 39곳 수정 — 유일한 오류는 `--cpu-percent`→`--cpu`, 나머지는 조건 누락(템플릿 교체·init/사이드카·Unknown→Failed·progressDeadline 자동 롤백 없음·StatefulSet `Retain`·DaemonSet 조건 노드 수 등)
 - [[파드-개념과-kind-실험-결과]] — 파드=논리 호스트(IP·포트 공유, 볼륨은 명시 마운트), 포트 충돌 컨테이너는 파드 Running이어도 재시작 반복, 컨테이너 재시작(IP·UID 유지) vs 파드 교체(새 IP·UID), phase vs kubectl STATUS, init·사이드카(`restartPolicy: Always`)·임시 컨테이너, 실행 중 파드 수정 한계, 템플릿·ReplicaSet/Deployment 역할, init 컨테이너를 따로 두는 이유 (2026-11-12), **(2026-11-15 보충)** 클러스터>노드>파드>컨테이너, 리소스(주문서) vs 컨트롤러(프로그램)·Service는 컨트롤러 아님, ReplicaSet/DaemonSet/StatefulSet 유지 대상 비교
