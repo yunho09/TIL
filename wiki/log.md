@@ -3172,3 +3172,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[뚜껑-열면-화면-꺼짐-lid-grace-gsd-power-이중-잠금]] — 재발 원인(media-keys 잠금 겹침, 절전 시간 무관), lock-reply-fix 확장 수정, 재로그인 필요
 - 갱신: index.md
 - 비고: 새 페이지 없음. 디버깅 스킬 본문과 감시 대기 안내는 제외. 실기 검증 결과는 미확인으로 표기
+
+## 2026-12-15 21:33 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/.local/share/chrome-scroll-boost)
+- 갱신: [[터치패드-전역-스크롤-속도-libinput-quirks]] — Instagram/LinkedIn 채팅 안쪽 스크롤 건너뜀 원인(scrollTop ≤ 0)과 수정 방식
+- 갱신: index.md
+- 비고: 새 페이지 없음. 수정 후 실기 검증은 미확인으로 표기
