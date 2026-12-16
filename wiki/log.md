@@ -3178,3 +3178,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[터치패드-전역-스크롤-속도-libinput-quirks]] — Instagram/LinkedIn 채팅 안쪽 스크롤 건너뜀 원인(scrollTop ≤ 0)과 수정 방식
 - 갱신: index.md
 - 비고: 새 페이지 없음. 수정 후 실기 검증은 미확인으로 표기
+
+## 2026-12-16 15:12 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/contests/2026-11)
+- 갱신: [[공모전-AI-영상-제작-파이프라인-HyperFrames-MeloTTS-검수]] — 한국어 TTS 후보 비교(MeloTTS/Supertonic 2/Qwen3-TTS)와 Qwen3-TTS 채택 근거·약점 추가
+- 갱신: index.md
+- 비고: 새 페이지 없음. 대회 마감 점검·전화 문의·메일 정리 등 일회성 진행 상황은 제외. 청취 판정 결과는 미확인으로 표기
