@@ -380,6 +380,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 
 ### 커리어/면접
 - [[겨울인턴-면접-질문-DB-노션-구성]] — 질문 하나=한 행 노션 DB(숙련도·꼬리질문 관계·30초 답변 템플릿), 인성 제외·DB 질문은 백엔드로 합친 결정, 62문항 현황과 남은 수동 작업 (2026-12-04)
+- [[포트폴리오-기술-스택-면접-학습-정리-2026-12]] — 포폴 10쪽 공부 정리: Vite/Rollup·TanStack Query 상태 축과 invalidate vs refetch·prefetch·Sentry 샘플링 규칙·Nx vs Turborepo 말할 수 있는 선·AFTER_COMMIT/@Async/REQUIRES_NEW 개념과 면접 한계 (2026-12-16)
 
 ### 도구
 - [[Claude-Desktop-저장소만-골라-apt-업데이트]] — `claude-desktop.list` 하나만 `apt-get update`해 최신 여부를 확인하는 옵션 3개, Desktop과 Claude Code CLI는 버전이 따로 (2026-12-13)
