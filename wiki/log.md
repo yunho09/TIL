@@ -3243,3 +3243,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[공모전-AI-영상-제작-파이프라인-HyperFrames-MeloTTS-검수]] — SCENE 5화 병렬 제작 운영 절 추가(별도 복사본·flock·절전 정체·미르 목소리 교체)
 - 갱신: index.md — 프로젝트/공모전-2026-11에 3건 추가
 - 비고: 연락처·보호자 정보·메일 주소·할 일 목록·마감 스냅샷·피클 전화 대본은 제외. 사람이 목소리를 들은 판정, 웨이노벨 결과, YCU 보호자 필요 여부 재확인은 미확인
+
+## 2026-12-19 23:53 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/.config/Claude/scratch-workspaces/68eef3b8-da94-4db5-b563-9565e29705a3/4cebf249-3d72-4a77-a55b-e742194ef06a/scratch-2026-12-01-655b6b)
+- 갱신: [[포트폴리오-기술-스택-면접-학습-정리-2026-12]] — Vite 정정(Rolldown·변환 vs 번들링), Sentry 소스맵·스크러빙, Emotion, e2e 샤딩·flaky, Cloudflare 엣지, 랩/필드·백분위수, 트랜잭션·멱등성·증분 갱신, Open API 키 흐름, 모의면접 운영 방식 절 추가
+- 갱신: [[포트폴리오-v2-확정-기준과-문장-피드백-2026-12]] — Figma→PDF 내보내기 절차(download_assets→pdfunite→gs→pdfinfo -url) 보충
+- 갱신: index.md — 위 두 페이지 요약 갱신
+- 비고: Gmail 초안(개인 계정만 사용)은 기존 [[Claude-in-Chrome-Gmail-첨부-초안-작성]]에 이미 있어 제외. 메일 주소·연락처·선생님 주소, 우현 포폴 비교 결과(기존 반영), 모의면접 개별 답변 채점, 웹 모의면접 사이트 제작 지시는 제외. JOBIS 배포 방식은 세션 내 두 설명(Git 연동 자동 vs Actions matrix)이 상충해 확인 필요로 표기
