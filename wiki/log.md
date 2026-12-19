@@ -3283,3 +3283,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[JOBIS-FE-V2/프로젝트-현황]] — 저장소 기록 기준 팀 몫·모노레포 시점·배포 방식(수동 워크플로 vs Cloudflare Git 연동)·공통 패키지 보호 장치 부재·PR 번호 정정·도메인 확인분/확인 필요 절 추가
 - 갱신: index.md — 위 페이지 요약 갱신
 - 비고: 세션 간 메시지 전달·진행 보고 문구는 제외
+
+## 2026-12-20 00:01 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
+- 생성: [[화면-정리-PR-259-276-머지와-Figma-재촬영-QA-체크리스트-2026-12-19]]
+- 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
+- 비고: PR 상태 확인·디코 공유 문구·진행 보고는 제외

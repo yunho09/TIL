@@ -287,6 +287,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[xquare-infra-frontend-v3/새-서버-이전-runner-자동배포-실행과-도메인-전환-함정]] — 같은 도메인의 서버 교체는 프록시 규칙 한 줄 변경(빌드 먼저 넣고 연결), 요청 전 prod가 먼저 연결돼 `prod ok`만 뜬 사고, `Last-Modified`·Cache-Control로 전환 확인, 521 vs 502, runner 전용 계정·config.sh 선검사 우회·서버 셸 함정, public 레포 Actions 보안 설정 2개, 워크플로 가드, nginx no-cache (2026-11-23)
 
 ### 프로젝트/xquare-openapi-frontend
+- [[xquare-openapi-frontend/화면-정리-PR-259-276-머지와-Figma-재촬영-QA-체크리스트-2026-12-19]] — 어프 없는 PR은 CodeRabbit 통과로 머지 불가·무료 한도 1시간 1개 예약 요청, develop→main #277 흐름, Figma 현재 화면 117장 전체 교체 절차, user·admin 화면별 QA 체크리스트·백엔드 미지원으로 버그 아닌 항목, admin 홈 데이터 현황 카드 뜻 (2026-12-19)
 - [[xquare-openapi-frontend/XQUARE-컨테이너-docker-compose-프론트-배포-절차-2026-12-05]] — 받은 컨테이너 안에서 user·admin을 `compose.yaml`+`.env`로 빌드·실행하는 단계별 절차, `NEXT_PUBLIC_*`는 빌드 인자, 포트 매핑·도메인 수별 구성, 증상별 확인표 (이미지 빌드·실행만 로컬 확인, compose·XQUARE 환경은 미검증, 2026-12-05)
 - [[xquare-openapi-frontend/프로젝트-소개서용-팀-구성과-백엔드-스택-2026-11-30]] — 소개서를 쓰며 확인한 팀 구성(팀장 전재준)·백엔드 스택(Kotlin Spring Boot·MySQL·Redis·PIT·Testcontainers)·self-hosted runner+Docker Compose 배포(AWS 흔적 없음)와, 완성 가정으로 넣어 사실로 쓰면 안 되는 항목 (2026-11-30)
 - [[xquare-openapi-frontend/어드민-도입-모노레포-결정과-Figma-디자인시스템-정리]] — admin 앱 도입을 모노레포로 하되 공통화는 두 앱이 실제 쓸 때만 `packages/ui`로 올리기로 한 결정·근거, 메인 색 보라·admin 로그인은 user 레이아웃+"관리자" 표시, Figma 디자인 시스템 정리(색 이름·사이드바 280px·용어 통일), 팀 결정(한 끼 허용·키 만료 1년·작성자 고정 등)과 남은 일, 디자인 시스템 페이지 구성(변수 65·컴포넌트 13), Figma 댓글 4건 반영·해결 처리, 모노레포 1단계 PR #20 완료, 같은 PR에 admin 앱 추가·`apps/user` 개명 (2026-10-29)
