@@ -3314,3 +3314,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[xquare-openapi-frontend/프론트-CI-CD-현황과-Proxmox-self-hosted-runner-방안-2026-12-15]]
 - 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
 - 비고: 머지 진행 보고·팀원 전달 메시지 초안·일회성 질의응답은 제외
+
+## 2026-12-20 00:06 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
+- 생성: [[xquare-openapi-frontend/Figma-현재-화면-캡처-파이프라인과-보관-섹션-정리-2026-12-15]]
+- 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
+- 비고: 진행 보고·노드 ID 목록·정리 명령 나열은 제외
