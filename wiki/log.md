@@ -3308,3 +3308,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[Orca-멀티세션-운영-세션-간-메시지와-정리-함정]] — `crossSessionInbound` 설정값·기본 동작·재시작 한계 추가
 - 갱신: index.md — 위 페이지 요약 갱신
 - 비고: #177 확인·통합 테스트 결과는 기존 [[Bium/FE-BE-코드-리팩토링과-실서버-통합-점검-2026-12-16]]에 이미 있어 제외, 세션 간 진행 보고·스킬 본문 제외
+
+## 2026-12-20 00:05 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
+- 생성: [[xquare-openapi-frontend/프론트-CI-CD-현황과-Proxmox-self-hosted-runner-방안-2026-12-15]]
+- 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
+- 비고: 머지 진행 보고·팀원 전달 메시지 초안·일회성 질의응답은 제외

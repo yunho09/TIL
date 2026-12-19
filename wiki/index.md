@@ -287,6 +287,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[xquare-infra-frontend-v3/새-서버-이전-runner-자동배포-실행과-도메인-전환-함정]] — 같은 도메인의 서버 교체는 프록시 규칙 한 줄 변경(빌드 먼저 넣고 연결), 요청 전 prod가 먼저 연결돼 `prod ok`만 뜬 사고, `Last-Modified`·Cache-Control로 전환 확인, 521 vs 502, runner 전용 계정·config.sh 선검사 우회·서버 셸 함정, public 레포 Actions 보안 설정 2개, 워크플로 가드, nginx no-cache (2026-11-23)
 
 ### 프로젝트/xquare-openapi-frontend
+- [[xquare-openapi-frontend/프론트-CI-CD-현황과-Proxmox-self-hosted-runner-방안-2026-12-15]] — 프론트 저장소엔 CI·CD 모두 없음(수동 lint·test·build), `ci.yml` 하나로 PR 검사하는 구성, 배포는 XQUARE 대시보드가 아니라 Proxmox 직접 배포라 self-hosted runner(추천)·SSH·GHCR 3방식 비교, CI 이슈 #189는 계획 안 함, develop→main #188 첫 머지 순서와 충돌 해결 (2026-12-15)
 - [[xquare-openapi-frontend/백엔드-CD-실패-원인-MealController-잘림과-스테이징-DB-열-추가-2026-12-19]] — 백엔드 CD 실패는 충돌 해결 머지로 `MealController.kt`가 잘려 컴파일 불가(CI 실패 전 머지), 취소 배포가 많은 이유, PR #104 복구, 머지 전 스테이징 `key_prefix` 열 추가·journald 확인, compose는 실행 폴더의 `.env`를 읽음(`/srv/xquare-openapi-backend`, `MYSQL_ROOT_PASSWORD`) (머지·배포 결과 미확인, 2026-12-19)
 - [[xquare-openapi-frontend/화면-정리-PR-259-276-머지와-Figma-재촬영-QA-체크리스트-2026-12-19]] — 어프 없는 PR은 CodeRabbit 통과로 머지 불가·무료 한도 1시간 1개 예약 요청, develop→main #277 흐름, Figma 현재 화면 117장 전체 교체 절차, user·admin 화면별 QA 체크리스트·백엔드 미지원으로 버그 아닌 항목, admin 홈 데이터 현황 카드 뜻 (2026-12-19)
 - [[xquare-openapi-frontend/XQUARE-컨테이너-docker-compose-프론트-배포-절차-2026-12-05]] — 받은 컨테이너 안에서 user·admin을 `compose.yaml`+`.env`로 빌드·실행하는 단계별 절차, `NEXT_PUBLIC_*`는 빌드 인자, 포트 매핑·도메인 수별 구성, 증상별 확인표 (이미지 빌드·실행만 로컬 확인, compose·XQUARE 환경은 미검증, 2026-12-05)
