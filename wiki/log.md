@@ -3295,3 +3295,10 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[백엔드-CD-실패-원인-MealController-잘림과-스테이징-DB-열-추가-2026-12-19]]
 - 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
 - 비고: 전달 메시지 문구·진행 보고·스킬 본문은 제외
+
+## 2026-12-20 00:03 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend)
+- 갱신: [[JKYMHS-Backend/AI-추천-연동-데이터-의미와-운영-CHECK-제약-불일치]] — `OVERVIEW_LAST_ID` CHECK 제약 누락 재발·원인·조치·교훈 절 추가
+- 갱신: [[JKYMHS-Backend/TourAPI-데이터-수집과-FE-ERD-불일치]] — 소개글 수집 원인, AI가 읽는 컬럼 계약, 운영계정 승인 후 설정 변경 절 추가
+- 갱신: index.md — CHECK 제약 페이지 요약 갱신
+- 비고: 서버 접속 요청·남은 일 목록·전달 메시지 문구는 제외

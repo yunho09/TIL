@@ -1,6 +1,6 @@
 ---
 tags: [JKYMHS, AI추천, JPA, MySQL, 배치]
-updated: 2026-11-26
+updated: 2026-12-20
 ---
 # AI 추천 연동 데이터 의미와 운영 CHECK 제약 불일치
 
@@ -12,6 +12,12 @@ AI 담당의 질문과 지적을 운영 코드(`origin/develop`, 운영 jar와 �
 - enum 값을 새로 추가할 때마다(예: `failure_reason`에 `BUSY`·`ABANDONED`) 운영 DB `ALTER TABLE`이 따로 필요하다.
 - 운영 CHECK 제약 32개를 코드 enum과 전부 비교했고, 어긋난 것은 `LOCATION` 하나였다.
 - 제안(미결정): Flyway 도입 → 현재 운영 스키마를 baseline으로 잡고 다음 버전에서 `LOCATION` 제약 수정.
+
+### 같은 함정 재발: `OVERVIEW_LAST_ID` (2026-12-14 수정)
+- PR #42가 배치 기록 enum에 `OVERVIEW_LAST_ID`를 추가했지만 운영 DB의 기존 CHECK 제약은 자동으로 안 바뀌어, 12/9~12/14 새벽 배치가 수집을 끝낸 **뒤 마지막 기록 단계**에서 실패했다. 테스트는 DB를 새로 만들어 통과했고 리뷰에서도 놓쳤다.
+- 조치: 운영 DB 제약에 `OVERVIEW_LAST_ID`를 직접 추가하고, 그 값을 넣는 시험 INSERT(바로 롤백)로 확인했다.
+- 영향: 소개글 저장은 정상이었고, 배치 기록이 `FAILED`로 남았으며 추천 후보 캐시 삭제가 건너뛰어졌다.
+- 교훈: enum 값을 추가하는 PR은 **기존 DB로 돌리는 검증(또는 마이그레이션)**이 필요하다. 새 DB 기반 테스트는 이 문제를 못 잡는다.
 
 ## 데이터의 의미
 | 항목 | 실제 동작 | 근거 |
@@ -68,4 +74,5 @@ AI 담당의 질문과 지적을 운영 코드(`origin/develop`, 운영 jar와 �
 - [[JKYMHS-Backend/생-컨테이너-직접-배포-systemd-자동배포-프록시-IP]]는 사용자가 없을 때 인기순 목록 맨 앞이 "임의 관광지"로 보인다고 적었다. 이번 확인으로는 동점 정렬 기준이 `id`다(추천 후보 풀 쿼리 기준).
 
 ## 출처
+- Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend) — `OVERVIEW_LAST_ID` 재발 절
 - Claude Code 세션 자동 캡처 (/work/code/project/JKYMHS-Backend)
