@@ -3320,3 +3320,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[xquare-openapi-frontend/Figma-현재-화면-캡처-파이프라인과-보관-섹션-정리-2026-12-15]]
 - 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
 - 비고: 진행 보고·노드 ID 목록·정리 명령 나열은 제외
+
+## 2026-12-20 00:06 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/ToyVillage-Admin-FE-home)
+- 갱신: [[Sentry-React-SPA-에러추적-도입]] — 일반 세션 녹화 보류 근거, 에러 녹화 URL 검색어 누출 경로와 훅 한계, 선택지 추가
+- 갱신: index.md — 위 페이지 요약 갱신
+- 비고: 팀원 전달 메시지 초안·진행 보고는 제외

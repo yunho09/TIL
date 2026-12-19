@@ -163,6 +163,23 @@ axios 인터셉터와 react-query `onError`를 **둘 다** 연결하면 같은 A
 - **보관 30일 대응**: 수정 전 기록이 며칠 안에 지워질 상황이라 측정 직후 노션에 「Sentry 기록」 페이지(하위에 `YYYY-MM-DD 기록`: 사용량·에러 이슈·라벨 검사·Web Vitals·API/화면 응답 시간)를 만들어 남겼고, **매주 월요일 10:07** 예약 작업으로 지난 기록 이후 구간만 추가하게 걸었다(첫 실행 11/16 — 실행 확인 전). 조건: Claude 앱이 켜져 있고 크롬에 Sentry 로그인 상태여야 함, 라벨 값이 1건이라도 보이면 첫 줄 경고.
 - **기록하다 보인 것**: 운영 페이지 로드가 30일간 16회(9/29~10/6엔 주 약 1,800회 — 개발자 테스트가 섞였던 듯)라 **운영 수치로 전후 비교는 어렵다**. 스테이징 11/3 "동적 import 실패" 2건은 [[배포-후-열린-탭-옛-청크-요청이-index-html로-돌아오는-문제]] 유형으로 추정. 강제 로그아웃은 운영 1건·스테이징 16건.
 
+## 일반 세션 녹화 검토와 에러 녹화의 URL 검색어 누출 (2026-12-15)
+
+Rage/Dead click을 보려고 일반 세션 녹화(`replaysSessionSampleRate`)를 켤지 검토한 결과 **켜지 않기로** 했고, 그 과정에서 현재 에러 녹화에도 URL 검색어가 샌다는 것을 e2e로 확인했다. (코드는 미수정, 방향 결정 대기)
+
+- **안 켜기로 한 근거**: ① 사용량이 적어 켜도 Rage/Dead click 표본이 안 쌓일 수 있음(추정) ② 무료 플랜 Replay 월 50개 한도 — 넘으면 버려져 **에러 녹화까지 빠질 수 있고**, 스테이징도 같은 한도를 공유(켠다면 운영에만) ③ 직원 화면 녹화라 고객사(동물원)에 사전 안내가 필요하고 개인정보 확인이 따름. 대안은 직원에게 "눌렀는데 안 되거나 헷갈린 화면"을 직접 묻기.
+- **안내문에 넣을 요소**(켠다면): 시작일, 기록 대상(클릭 위치·화면 이동), 글자·입력값·사진은 가려짐, 용도 한정(오류 수정·화면 개선), 보관 30일(무료 플랜 기준).
+- **스테이징이 0건처럼 보일 때**: 설정 누락(DSN·environment)부터 의심하기 전에 배포·사용 이력을 본다. 이 사례는 develop 머지가 없던 기간이라 단순 미사용이었다(추정). 이전까지 값이 들어왔다면 설정은 정상.
+- **누출 확인 방법**: 가짜 DSN을 받는 e2e 서버로 `/species?keyword=…`를 열고 검색창 입력 후 에러를 던진 뒤, `replay_event`·`replay_recording` 봉투를 가로채 zlib 압축을 풀어 키워드(원문·URL 인코딩)가 있는지 검사. 실제로 실패(누출 확인)했다.
+- **새는 곳과 막을 수 있는지**:
+  - `replay_event.urls`, `replay_event.request.url` → event processor로 가능(**`beforeSend`는 replay 이벤트에 안 돈다**)
+  - 녹화 안의 `navigation.push/navigate` span 설명 → `beforeAddRecordingEvent`로 가능
+  - 스냅샷 시작의 페이지 주소 레코드(`{"type":4,"data":{"href":…}}`, `window.location.href` 직접 기록) → **공식 훅으로 불가**. `beforeAddRecordingEvent`는 Sentry가 추가한 이벤트에만 돌고, 아래층 녹화 라이브러리 옵션도 전달되지 않음(`@sentry/replay` 11.0.0 소스 확인).
+  - 스냅샷 속 `href`/`src` 속성 → 마스킹 전에 기록돼 `maskAttributes`에 `href`를 넣어도 무효(당시엔 쿼리 있는 링크가 없어 누출 없음, 생기면 샘).
+  - 이미 깨끗했던 것: API 호출 URL(쿼리 없음), `beforeBreadcrumb`로 처리된 breadcrumb, 화면 글자·입력값.
+- **선택지**: (1) 에러 녹화도 끄기 — 추천, 최근 30일 녹화 2개뿐 (2) `transport`를 감싸 전송 직전에 압축 해제→쿼리 제거→재압축(봉투 형식·길이 필드에 의존해 SDK 업데이트 시 깨질 수 있음, 실패 시 녹화 폐기) (3) 검색어를 URL에서 빼기(상세 다녀오면 검색 조건이 풀리지 않게 별도 작업 필요). 기존 저장 녹화 2개에 이름이 들어갔는지는 미확인.
+- 교훈: [[#개인정보 보호]]에서 `urlQueryParams: false`가 에러·트레이싱 URL에는 먹히지만 **Replay 녹화 안의 URL에는 적용되지 않는다**. 마스킹 설정을 했어도 "주소"는 별도 경로이므로 실제 전송본으로 검증한다.
+
 ## 관련
 - [[Web-Vitals와-모니터링-도구-역할-분담]] — Sentry vs GA4 역할 분담, API 계측 개념
 - [[번들-회귀-방지-CI와-ESLint-복잡도-도입]] — Sentry가 못 막는 머지 전 회귀 차단
@@ -170,6 +187,7 @@ axios 인터셉터와 react-query `onError`를 **둘 다** 연결하면 같은 A
 - [[Cloudflare-Workers-SPA-fallback-404]] — Build variables vs Runtime variables 구분
 
 ## 출처
+- Claude Code 세션 자동 캡처 (/work/code/project/ToyVillage-Admin-FE-home) — 2026-12-15 (일반 세션 녹화 보류 결정, 에러 녹화 URL 검색어 누출)
 - Claude Code 세션 자동 캡처 (/data/project/ToyVillage-Admin-FE) — 2026-10-14 (이슈 #250/PR #251 breadcrumb 라벨 차단, 정규식→요소 재조립)
 - Claude Code 세션 자동 캡처 (/data/project/ToyVillage-Admin-FE) — [[프로젝트/ToyVillage-Admin-FE/프로젝트-현황]] (이슈 #200, PR #202)
 - Claude Code 세션 자동 캡처 (/home/yunho/orca/workspaces/ToyVillage-Admin-FE/develop-2) — 2026-10-02 (플랜·계정 결정, 운영 이슈 분석, #209/PR #210)
