@@ -3230,3 +3230,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[music-on-desk/프로젝트-현황]]
 - 갱신: index.md — 프로젝트/music-on-desk 섹션 추가
 - 비고: Client ID 값·리뷰 요청 메시지 초안·PR 번호별 진행 보고·시행착오 중간 결론은 제외. 로그인 풀림 원인과 599곡·탈출 수정은 추정이며 실계정 미확인
+
+## 2026-12-19 23:50 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/.claude/projects/-home-yunho/memory)
+- 갱신: [[오픈소스-기여-후보-선별-기준과-AI정책-함정]] — 2026-12 재조사 패턴 절 추가(authorAssociation 부풀림, 드라이브바이 PR, 라벨, 한국 FE 현황, 추가 AI 정책, 묵은 브랜치 재확인)
+- 갱신: index.md — 위 페이지 요약 갱신
+- 비고: 후보 이슈 순위표·개별 이슈/PR 상태는 몇 시간 단위로 바뀌는 스냅샷이라 제외
