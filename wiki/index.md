@@ -349,6 +349,9 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 - [[프로젝트/haru/EDS-구글-캘린더-연동-함정]] — 구글 CalDAV 400(detached 남은 RRULE 삭제)/409(ETag 갱신+SEQUENCE), evolution-source-registry 멈춤 시 구글 일정이 조용히 사라지는 증상과 재시작, `ECal.Client.connect` 가림·`set_descriptions` None 불가 등 PyGObject 함정 (2026-10-23)
 - [[프로젝트/haru/GTK4-끌어-놓기-할-일-DnD-함정]] — 사이드바 할 일 ↔ 달력 날짜 끌어 놓기: 문자열로 실으면 메모칸·입력칸이 UID를 받아 삽입되므로 전용 GType(TaskRef)으로 전달, DragSource 100ms 지연 때문에 빠른 flick이 클릭(완료 토글)으로 오인되는 함정, 체크 직후 끌기 시 낡은 icomp 덮어쓰기 경쟁, 실행 중 옛 프로세스 재시작(gdbus quit)·일부 hunk만 커밋하는 법 (2026-10-28)
 
+### 프로젝트/music-on-desk
+- [[music-on-desk/프로젝트-현황]] — Spotify 연동 Electron 미니 플레이어를 Ubuntu에 설치(chrome-sandbox 4755·pkexec, Redirect URI `127.0.0.1`)하고 fork→PR로 기여: `dock` 창 유형 vs 독 표시 양자택일, 워크스페이스 따라오기, 호버 재생목록·정렬·`added_at` 최신순, 599곡 페이지네이션, GPU `steps()` 최적화, 로그인 풀림 원인 미확정 (2026-12-19)
+
 ### 프로젝트/PR-Lens
 - [[PR-Lens/프로젝트-현황]] — PR 링크를 넣으면 먼저 볼 곳/건너뛸 곳을 골라 주는 로컬 웹앱(Next.js 16, `claude -p` 구독 사용, 127.0.0.1 전용), 🔴🟡⚪⚫🟣 분류·추천 동선·깊게 보기(≈50초 $0.2)·증분 리뷰(`anchorKey`)·SZZ-lite 정확도 측정(hono 4건, 통계적 의미 없음), systemd 사용자 서비스와 `pr-lens-update`, lint가 `.cache/repos`를 훑던 함정, 남은 위험(lock 파일 미분석) (2026-10-28)
 - [[PR-Lens/악성-PR-가정-적대적-리뷰-3라운드-교훈]] — "건너뛰는 규칙이 있으면 그 규칙이 공격면"이라 ⚫는 lock·스냅샷·미디어만 남긴 원칙 변경, 공백/줄 순서/`\r`/U+2028/이름 변경 우회 사례, 로컬 서버 Host·Origin·프레임 방어, `Sec-Fetch-Site`로 외부 링크 자동 분석 차단, `.ignore`로 Grep 숨기기 차단 (2026-10-28)
