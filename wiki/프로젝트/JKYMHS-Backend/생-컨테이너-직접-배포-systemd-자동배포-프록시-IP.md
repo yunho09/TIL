@@ -4,6 +4,8 @@ updated: 2026-12-10
 ---
 # 생 컨테이너 직접 배포 — systemd·자동 배포·프록시 뒤 실제 IP
 
+> **(2026-12-17 갱신)** 이 구성(호스트 직접 설치·systemd)은 도커 compose로 이전되어 호스트 서비스는 꺼져 있다. 현재 구조는 [[운영-서버-도커-compose-전환과-이전-자동화-2026-12]] 참고.
+
 xquare 웹(502)과 CLI(allowlist 누락)가 둘 다 막혀 담당자에게 **생 컨테이너**(Proxmox, Ubuntu, 2코어/4GB/20GB, root)를 받아 JKYMHS 백엔드를 직접 띄웠다. 서버·MySQL·Redis를 한 컨테이너에 동거시키고, develop을 5분마다 따라가는 자동 배포 타이머까지 구성했다. 이전 시도는 [[xquare-배포-CLI-allowlist-막힘과-웹-입력값]], 프로젝트 전반은 [[JKYMHS-Backend/프로젝트-현황]].
 
 ## 접속 방식 (비밀번호 전용 서버)
