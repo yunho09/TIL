@@ -395,7 +395,7 @@ Claude가 관리하는 페이지 카탈로그. 페이지당 한 줄 요약. 새 
 
 ### 커리어/면접
 - [[겨울인턴-면접-질문-DB-노션-구성]] — 질문 하나=한 행 노션 DB(숙련도·꼬리질문 관계·30초 답변 템플릿), 인성 제외·DB 질문은 백엔드로 합친 결정, 62문항 현황과 남은 수동 작업 (2026-12-04)
-- [[포트폴리오-기술-스택-면접-학습-정리-2026-12]] — 포폴 10쪽 공부 정리: Vite/Rollup·TanStack Query 상태 축과 invalidate vs refetch·prefetch·Sentry 샘플링 규칙·Nx vs Turborepo 말할 수 있는 선·AFTER_COMMIT/@Async/REQUIRES_NEW 개념과 면접 한계 (2026-12-16), **(2026-12-19 추가)** 모의면접 Q5~Q21 정리: Vite 변환 vs 번들링·Rolldown 정정, Sentry 소스맵·허용목록 스크러빙, Emotion 런타임 비용, e2e 샤딩·flaky, Workers 엣지, 랩/필드·p75/p95, 트랜잭션 경계 축소·멱등성·증분 갱신 불가 근거, Open API 키 흐름, 모의면접 운영 방식
+- [[포트폴리오-기술-스택-면접-학습-정리-2026-12]] — 포폴 10쪽 공부 정리: Vite/Rollup·TanStack Query 상태 축과 invalidate vs refetch·prefetch·Sentry 샘플링 규칙·Nx vs Turborepo 말할 수 있는 선·AFTER_COMMIT/@Async/REQUIRES_NEW 개념과 면접 한계 (2026-12-16), **(2026-12-19 추가)** 모의면접 Q5~Q21 정리: Vite 변환 vs 번들링·Rolldown 정정, Sentry 소스맵·허용목록 스크러빙, Emotion 런타임 비용, e2e 샤딩·flaky, Workers 엣지, 랩/필드·p75/p95, 트랜잭션 경계 축소·멱등성·증분 갱신 불가 근거, Open API 키 흐름, 모의면접 운영 방식, **(2026-12-20 추가)** 백엔드 개념 순차 학습: 어디갈래 인증·Redis 코드 대조(refresh 로테이션·재사용 유예, Lua 잠금·제한), `@Transactional` vs `TransactionTemplate`, N+1 가설 폐기 서사, JOBIS 배포·CI 확인(Git 연동 자동 배포), 노션 면접 정리 구조
 
 ### 도구
 - [[Claude-Desktop-저장소만-골라-apt-업데이트]] — `claude-desktop.list` 하나만 `apt-get update`해 최신 여부를 확인하는 옵션 3개, Desktop과 Claude Code CLI는 버전이 따로 (2026-12-13)
