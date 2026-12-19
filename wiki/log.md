@@ -3289,3 +3289,9 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 생성: [[화면-정리-PR-259-276-머지와-Figma-재촬영-QA-체크리스트-2026-12-19]]
 - 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
 - 비고: PR 상태 확인·디코 공유 문구·진행 보고는 제외
+
+## 2026-12-20 00:02 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/work/code/project/xquare-openapi-frontend)
+- 생성: [[백엔드-CD-실패-원인-MealController-잘림과-스테이징-DB-열-추가-2026-12-19]]
+- 갱신: index.md — xquare-openapi-frontend 섹션에 새 페이지 추가
+- 비고: 전달 메시지 문구·진행 보고·스킬 본문은 제외
