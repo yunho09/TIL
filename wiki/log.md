@@ -3209,3 +3209,11 @@ append-only 작업 기록. 과거 항목은 수정하지 않는다.
 - 갱신: [[Linear-도입과-GitHub-org-연동-Linear-Code-앱]] — 면접용 재확인 절(선택 이유·연동 현황·효과 근거 공백)
 - 갱신: index.md — 새 페이지 추가, Linear 요약 갱신
 - 비고: Open API 몫·Turborepo 사용 확인은 12-16 캡처에 이미 반영돼 제외. 서버 동작은 백엔드 12/6 브랜치 기준
+
+## 2026-12-19 23:41 — ingest
+- 원본: Claude Code 세션 자동 캡처 (/home/yunho/.claude/projects/-home-yunho)
+- 갱신: [[GNOME-알림-배너-위치-오른쪽-이동-확장]] — 알림 글씨 hover 직사각형 수정, 달력 한 자리 날짜 점 어긋남 수정
+- 갱신: [[GNOME-앱목록-독-정리와-상단바-트레이-아이콘-색-입히기]] — 트레이 아이콘 32px→64px 수정
+- 갱신: [[디스크-정리와-부팅-서비스-최적화-점검]] — syslog.1 19GB 정리·logrotate 200MB, 남긴 항목
+- 갱신: index.md — 위 3개 요약 갱신
+- 비고: 새 페이지 없음. Spotify API 요청 줄이기는 다른 세션에 넘긴 계획뿐이라 제외
